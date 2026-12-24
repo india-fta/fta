@@ -3,13 +3,15 @@ import gzip
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
-# दोनों चैनलों का ओरिजिनल 24-घंटे का डेटा
+# चारों चैनलों का ओरिजिनल 24-घंटे का डेटा (सही tvg-id और एक जैसे Keys के साथ)
 CHANNELS_DATA = [
     {
-        "id": "9xm.in",
+        "id": "9XM.in",
         "name": "9XM",
-        "name_hi": "9एक्सएम",
-        "logo": "https://wikimedia.org",
+        "name_local": "9एक्सएम",
+        "lang_code": "hi",
+        "category_2": "Bollywood Music",
+        "logo": "https://9xm.in",
         "default_poster": "https://9xm.in",
         "slots": [
             ("00:00", "05:00", "9xm Raat Bhar", "A compilation of some of the most popular Hindi songs by famous recording artists, played in succession."),
@@ -27,10 +29,12 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9xjalwa.in",
+        "id": "9XJalwa.in",
         "name": "9X Jalwa",
-        "name_hi": "9एक्स जलवा",
-        "logo": "https://wikimedia.org",
+        "name_local": "9एक्स जलवा",
+        "lang_code": "hi",
+        "category_2": "Retro Bollywood",
+        "logo": "https://9xjalwa.in",
         "default_poster": "https://9xjalwa.in",
         "slots": [
             ("00:00", "06:00", "Raat Bhar", "Enjoy non-stop evergreen retro Hindi songs and golden melodies all night long."),
@@ -42,12 +46,12 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9xjhakaas.in",
+        "id": "9XJhakaas.in",
         "name": "9X Jhakaas",
         "name_local": "9एक्स झकास",
         "lang_code": "mr",
         "category_2": "Marathi Music",
-        "logo": "https://wikimedia.org",
+        "logo": "https://9xjhakaas.in",
         "default_poster": "https://9xjhakaas.in",
         "slots": [
             ("00:00", "05:00", "SOLID HITS", "Non-stop compilation of the greatest Marathi superhit songs played back-to-back."),
@@ -69,12 +73,12 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9xtashan.in",
+        "id": "9XTashan.in",
         "name": "9X Tashan",
         "name_local": "9एक्स टशन",
         "lang_code": "pa",
         "category_2": "Punjabi Music",
-        "logo": "https://wikimedia.org",
+        "logo": "https://9xtashan.in",
         "default_poster": "https://9xtashan.in",
         "slots": [
             ("00:00", "05:00", "Saari Raat", "Non-stop compilation of popular Punjabi hit songs played back-to-back all night."),
@@ -120,17 +124,17 @@ def split_into_30_min_slots(start_str, stop_str):
 def generate_combined_epg(days=7):
     tv = ET.Element("tv", {
         "generator-info-name": "9X-Network-EPG",
-        "source-info-name": "9XM & 9X Jalwa TV Guide"
+        "source-info-name": "9XM, 9X Jalwa, 9X Jhakaas & 9X Tashan TV Guide"
     })
 
     for ch in CHANNELS_DATA:
         channel = ET.SubElement(tv, "channel", {"id": ch["id"]})
         ET.SubElement(channel, "display-name", {"lang": "en"}).text = ch["name"]
-        ET.SubElement(channel, "display-name", {"lang": "hi"}).text = ch["name_hi"]
+        ET.SubElement(channel, "display-name", {"lang": ch["lang_code"]}).text = ch["name_local"]
         ET.SubElement(channel, "icon", {"src": ch["logo"]})
 
     # भारतीय समय (IST +05:30) के अनुसार आज की तारीख़ लें
-    ist_now = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+    ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
     start_date = ist_now.date()
 
     for day_offset in range(days):
@@ -163,4 +167,4 @@ def generate_combined_epg(days=7):
 
 if __name__ == "__main__":
     generate_combined_epg(days=7)
-    
+
