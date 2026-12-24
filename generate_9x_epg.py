@@ -6,7 +6,7 @@ from xml.dom import minidom
 # दोनों चैनलों का ओरिजिनल 24-घंटे का डेटा
 CHANNELS_DATA = [
     {
-        "id": "9XM.in",
+        "id": "9xm.in",
         "name": "9XM",
         "name_hi": "9एक्सएम",
         "logo": "https://wikimedia.org",
@@ -27,7 +27,7 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9XJalwa.in",
+        "id": "9xjalwa.in",
         "name": "9X Jalwa",
         "name_hi": "9एक्स जलवा",
         "logo": "https://wikimedia.org",
@@ -42,7 +42,7 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9XJhakaas.in",
+        "id": "9xjhakaas.in",
         "name": "9X Jhakaas",
         "name_local": "9एक्स झकास",
         "lang_code": "mr",
@@ -69,7 +69,7 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9XTashan.in",
+        "id": "9xtashan.in",
         "name": "9X Tashan",
         "name_local": "9एक्स टशन",
         "lang_code": "pa",
