@@ -44,7 +44,7 @@ video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;asp
 </head>
 <body>
 <header>
-  <h1>INDIA FTA LIVE<span>PLAYER</span></h1>
+  <h1>INDIA FTA LIVE <span>PLAYER</span></h1>
   <div class="status-bar">
     <span>🕒 Time: <b id="liveClock">--:--:--</b></span>
     <span>📺 Total Channels: <b id="totalChannels">0</b></span>
@@ -82,8 +82,8 @@ const video=document.getElementById('video');
 let hls=null, channels=[], epgData={}, curCat='All';
 let soundUnlocked=false;
 let curVideoFormat='original';
-const DEFAULT_M3U = "https://settop-box.github.io/fta/index.m3u";
-const DEFAULT_EPG = "https://settop-box.github.io/fta/epg.xml";
+const DEFAULT_M3U = "https://iptv-org.github.io/iptv/index.m3u";
+const DEFAULT_EPG = "https://iptv-org.github.io/iptv/epg.xml";
 function toggleVF(){ let m=document.getElementById('vfMenu'); m.style.display = m.style.display==='block' ? 'none' : 'block'; }
 function setVideoFormat(mode,el){
   curVideoFormat = mode;
