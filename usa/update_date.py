@@ -1,39 +1,41 @@
-import re
-import datetime
-import os
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from copy import deepcopy
 
-# epg.xml isi folder me hai
-path = os.path.join(os.path.dirname(__file__), "epg.xml")
+FILE = "usa/epg.xml"
+DAYS = 5
 
-text = open(path, encoding="utf-8").read()
+tree = ET.parse(FILE)
+root = tree.getroot()
+progs = root.findall("programme")
 
-dates = re.findall(r'(?:start|stop)="(\d{8})', text)
-if not dates:
-    print("Date nahi mili")
-    raise SystemExit
+def parse(s):
+    return datetime.strptime(s.strip(), "%Y%m%d%H%M%S %z")
 
-first = min(dates)
-file_date = datetime.datetime.strptime(first, "%Y%m%d").date()
+def fmt(dt):
+    return dt.strftime("%Y%m%d%H%M%S %z")
 
-# India time aaj ki date
-today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
-diff = (today - file_date).days
+# Sabse purani date pakdo, usko aaj pe le aao
+starts = [parse(p.get("start")) for p in progs]
+old_date = min(starts).date()
+today = datetime.now(timezone.utc).date()
+shift = timedelta(days=(today - old_date).days)
 
-print("File date:", file_date)
-print("Aaj ki date:", today)
-print("Diff:", diff)
+for p in progs:
+    p.set("start", fmt(parse(p.get("start")) + shift))
+    p.set("stop", fmt(parse(p.get("stop")) + shift))
 
-if diff == 0:
-    print("Date pehle se aaj ki hai")
-    raise SystemExit
+# Ab wahi program 5 din tak copy karo
+base = [deepcopy(p) for p in progs]
+for p in progs:
+    root.remove(p)
 
-def shift(m):
-    d = datetime.datetime.strptime(m.group(2), "%Y%m%d").date()
-    d = d + datetime.timedelta(days=diff)
-    return m.group(1) + d.strftime("%Y%m%d")
+for d in range(DAYS):
+    for p in base:
+        n = deepcopy(p)
+        n.set("start", fmt(parse(n.get("start")) + timedelta(days=d)))
+        n.set("stop", fmt(parse(n.get("stop")) + timedelta(days=d)))
+        root.append(n)
 
-# Sirf date badlegi, time aur program wahi rahega
-text = re.sub(r'((?:start|stop)=")(\d{8})', shift, text)
-
-open(path, "w", encoding="utf-8").write(text)
-print("Ho gaya, date auto update ho gayi")
+tree.write(FILE, encoding="utf-8", xml_declaration=True)
+print("Ho gaya, 5 din ka EPG ban gaya")
