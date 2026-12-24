@@ -10,32 +10,25 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Sirf date aaj ki karo
-        run: |
-          python3 - << 'PY'
-          import re, datetime
-          path = "usa/epg.xml"
-          text = open(path, encoding="utf-8").read()
-          dates = re.findall(r'(?:start|stop)="(\d{8})', text)
-          if not dates:
-              raise SystemExit("Date nahi mili")
-          first = min(dates)
-          file_date = datetime.datetime.strptime(first, "%Y%m%d").date()
-          today = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
-          diff = (today - file_date).days
-          print("File date:", file_date, "Aaj:", today, "Diff:", diff)
-          if diff == 0:
-              raise SystemExit("Date pehle se aaj ki hai")
-          def shift(m):
-              d = datetime.datetime.strptime(m.group(2), "%Y%m%d").date() + datetime.timedelta(days=diff)
-              return m.group(1) + d.strftime("%Y%m%d")
-          text = re.sub(r'((?:start|stop)=")(\d{8})', shift, text)
-          open(path, "w", encoding="utf-8").write(text)
-          PY
-      - name: Save karo
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Py wala chalao, date aaj ki karo
+        run: python3 usa/update_date.py
+      - name: Main branch me save karo
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
           git add usa/epg.xml
           git diff --cached --quiet || git commit -m "EPG date auto update"
-          git push
+          git push origin main
+      - name: Gh-pages branch me bhejo
+        run: |
+          cp usa/epg.xml /tmp/epg.xml
+          git fetch origin gh-pages
+          git checkout gh-pages
+          mkdir -p usa
+          cp /tmp/epg.xml usa/epg.xml
+          git add usa/epg.xml
+          git diff --cached --quiet || git commit -m "EPG date auto update"
+          git push origin gh-pages
