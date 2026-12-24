@@ -132,7 +132,7 @@ def generate_combined_epg(days=7):
         ET.SubElement(channel, "display-name", {"lang": ch["lang_code"]}).text = ch["name_local"]
         ET.SubElement(channel, "icon", {"src": ch["logo"]})
 
-    ist_now = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+    ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
     start_date = ist_now.date()
 
     for day_offset in range(days):
@@ -144,6 +144,7 @@ def generate_combined_epg(days=7):
                 for block_start, block_stop in split_into_30_min_slots(start_hm, stop_hm):
                     prog = ET.SubElement(tv, "programme", {
                         "start": f"{date_prefix}{block_start} +0530",
+                        "stop": f"{date_prefix}{block_stop} +0530",
                         "channel": ch["id"]
                     })
                     ET.SubElement(prog, "title", {"lang": "en"}).text = title
@@ -162,6 +163,7 @@ def generate_combined_epg(days=7):
     with gzip.open("epg_jhakaas_tashan.xml.gz", "wb") as f_gz:
         f_gz.write(xml_bytes)
 
+    print("Success: epg_jhakaas_tashan.xml and epg_jhakaas_tashan.xml.gz generated!")
+
 if __name__ == "__main__":
-    generate_epg(days=7)
-                        
+    generate_combined_epg(days=7)
