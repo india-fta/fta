@@ -142,7 +142,7 @@ def generate_combined_epg(days=7):
         date_prefix = current_date.strftime("%Y%m%d")
 
         for ch in CHANNELS_DATA:
-            for start_hm, stop_hm, title, desc in ch["slots"]:
+                        for start_hm, stop_hm, title, desc in ch["slots"]:
                 for block_start, block_stop in split_into_30_min_slots(start_hm, stop_hm):
                     prog = ET.SubElement(tv, "programme", {
                         "start": f"{date_prefix}{block_start} +0530",
@@ -152,7 +152,7 @@ def generate_combined_epg(days=7):
                     ET.SubElement(prog, "title", {"lang": "en"}).text = title
                     ET.SubElement(prog, "desc", {"lang": "en"}).text = desc
                     ET.SubElement(prog, "category", {"lang": "en"}).text = "Music"
-                    ET.SubElement(prog, "category", {"lang": "en"}).text = "Bollywood"
+                    ET.SubElement(prog, "category", {"lang": "en"}).text = ch["category_2"]
                     ET.SubElement(prog, "icon", {"src": ch["default_poster"]})
                     rating = ET.SubElement(prog, "rating", {"system": "IN"})
                     ET.SubElement(rating, "value").text = "U"
@@ -165,6 +165,11 @@ def generate_combined_epg(days=7):
     with gzip.open("epg.xml.gz", "wb") as f_gz:
         f_gz.write(xml_bytes)
 
+    print("Success: epg.xml and epg.xml.gz generated without any errors!")
+
 if __name__ == "__main__":
     generate_combined_epg(days=7)
+
+
+
 
