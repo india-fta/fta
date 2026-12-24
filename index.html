@@ -57,13 +57,11 @@ video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;obj
 <div id="channelOnline" style="color:#00ff88;font-size:13px;margin-top:4px;font-weight:bold">🟢 0 log is channel ko dekh rahe hai</div>
 <div id="epg">EPG: EPG URL se load ho raha hai...</div>
 </div>
-
 <div class="controls-row">
 <select id="catSel" onchange="filterCat(this.value)"><option value="All">All Categories ▼</option></select>
 <select id="lang" onchange="render()"><option value="All">All Languages ▼</option></select>
 <select id="quality" onchange="setQuality(this.value)"><option value="-1">Auto Quality ▼</option></select>
 </div>
-
 <div style="display:flex;gap:8px;max-width:1000px;margin:8px auto;padding:0 10px;position:relative">
 <select id="countrySel" onchange="render()" style="flex:1;min-width:0;padding:12px 4px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:12px;cursor:pointer;text-align:center;appearance:none;-webkit-appearance:none"><option value="All">All Countries ▼</option></select>
 <div style="flex:1;position:relative;min-width:0">
@@ -78,7 +76,6 @@ video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;obj
 </div>
 <button onclick="toggleTVGuide()" style="flex:1;min-width:0;padding:12px 4px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:12px;cursor:pointer;white-space:nowrap">TV GUIDE ▼</button>
 </div>
-
 <div id="tvGuide"></div>
 <div class="grid" id="list"><p style="grid-column:1/-1;text-align:center;color:#888">Loading Channels...</p></div>
 <script>
@@ -91,8 +88,10 @@ function setVideoFormat(mode,el){curVideoFormat=mode;if(mode==='original'){video
 function toggleTVGuide(){let box=document.getElementById('tvGuide'),list=document.getElementById('list');if(box.style.display==='block'){box.style.display='none';list.style.display='grid';return;}box.style.display='block';list.style.display='none';let html='<h3 style="text-align:center;padding:10px;color:#ffcc00">📺 TV GUIDE - Live Programs</h3>';const now=new Date();channels.forEach(c=>{let l=epgData[cleanId(c.tvgName)]||epgData[cleanId(c.name)]||epgData[cleanId(c.tvgId)]||[];let cur=l.find(p=>now>=parseEPGTime(p.start)&&now<=parseEPGTime(p.stop));let nxt=l.find(p=>parseEPGTime(p.start)>now);html+=`<div class="tv-row" onclick='playByName("${c.name.replace(/"/g,"")}")'><img src="${c.logo}" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><b>${c.name} (${c.country})</b><span>▶ Now: ${cur?formatTime(cur.start)+' - '+formatTime(cur.stop)+' '+cur.title:'Program nahi mila'}</span><span style="color:#aaa">⏭️ Next: ${nxt?formatTime(nxt.start)+' '+nxt.title:'-'}</span></div><span style="color:#ffcc00;font-weight:bold">▶</span></div>`;});box.innerHTML=html;box.scrollIntoView({behavior:'smooth'});}
 function playByName(n){let ch=channels.find(c=>c.name===n);if(ch)play(ch);}
 const FIREBASE_DB_URL="https://settop-box-fta-default-rtdb.asia-southeast1.firebasedatabase.app";
-const sessionId="user_"+Math.random().toString(36).substr(2,9);
+let sessionId=localStorage.getItem("stb_session");
+if(!sessionId){sessionId="user_"+Math.random().toString(36).substr(2,9);localStorage.setItem("stb_session",sessionId);}
 let currentChannelName="",presenceInterval=null;
+window.addEventListener("pagehide",()=>{if(currentChannelName)fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(currentChannelName)}/${sessionId}.json`,{method:"DELETE",keepalive:true}).catch(()=>{});});
 function cleanChannelKey(n){return(n||"").replace(/[^a-zA-Z0-9]/g,"_");}
 async function joinChannel(channelName){if(currentChannelName&&currentChannelName!==channelName)fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(currentChannelName)}/${sessionId}.json`,{method:"DELETE"}).catch(()=>{});currentChannelName=channelName;if(presenceInterval)clearInterval(presenceInterval);const ping=async()=>{try{await fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${sessionId}.json`,{method:"PUT",body:JSON.stringify(Date.now())});const res=await fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}.json`);const data=await res.json();let count=0;if(data){const now=Date.now();for(let k in data){if(now-data[k]<30000)count++;else fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${k}.json`,{method:"DELETE"}).catch(()=>{});}}document.getElementById("channelOnline").innerText=`🟢 ${count} log ${channelName} dekh rahe hai`;document.getElementById("onlineCount").innerText=count;}catch(e){}};ping();presenceInterval=setInterval(ping,15000);}
 async function refreshAllOnline(){try{const res=await fetch(`${FIREBASE_DB_URL}/online.json`);const data=await res.json();if(!data)return;const now=Date.now();for(let ch in data){let count=0;for(let k in data[ch])if(now-data[ch][k]<30000)count++;const el=document.getElementById("online-"+ch);if(el)el.innerText=`🟢 ${count} watching`;}}catch(e){}}
