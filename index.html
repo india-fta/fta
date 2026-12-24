@@ -13,7 +13,7 @@ header h1 span{color:#ffcc00}
 .status-bar{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:#00e5ff;background:#141414;padding:6px 12px;border-radius:20px;border:1px solid #222;max-width:700px;margin-left:auto;margin-right:auto}
 .status-bar b{color:#ffcc00}
 .video-wrap{position:relative;max-width:1000px;margin:10px auto;padding:0 10px}
-video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;aspect-ratio:auto;object-fit:contain;background:#000;border-radius:12px}
+video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;object-fit:contain;background:#000;border-radius:12px}
 #now{max-width:1000px;margin:auto;padding:0 10px}
 #now b{color:#ffcc00}
 #epg{color:#00e5ff;font-size:14px;margin-top:4px;line-height:1.6}
@@ -23,8 +23,8 @@ video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;asp
 .epg-box .epg-now{color:#fff;font-weight:bold}
 .epg-box .epg-next{color:#00e5ff;font-size:13px;margin-top:2px}
 .epg-box .epg-desc{color:#aaa;font-size:12px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.controls-row{display:flex;gap:8px;justify-content:center;align-items:center;max-width:1000px;margin:12px auto;padding:0 10px}
-.controls-row select{flex:1;min-width:0;padding:12px 8px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;background:#222;color:#fff;font-size:13px;text-align:center;appearance:none;-webkit-appearance:none}
+.controls-row{display:flex;gap:8px;justify-content:center;align-items:center;max-width:1000px;margin:12px auto 0;padding:0 10px}
+.controls-row select{flex:1;min-width:0;padding:12px 4px;border-radius:20px;border:none;font-weight:bold;cursor:pointer;background:#222;color:#fff;font-size:12px;text-align:center;appearance:none;-webkit-appearance:none}
 .controls-row select:focus{outline:2px solid #ffcc00}
 .controls-row select option{background:#222;color:#fff}
 #tvGuide{display:none;max-width:1000px;margin:10px auto;padding:0 10px}
@@ -36,7 +36,7 @@ video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;asp
 .card{background:#141414;border:1px solid #333;border-radius:12px;padding:10px;cursor:pointer;text-align:center}
 .card:hover{border-color:#ffcc00}
 .logo-box{width:100%;height:90px;display:flex;align-items:center;justify-content:center;background:#000;border-radius:8px;overflow:hidden}
-.logo-box img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+.logo-box img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .card b{display:block;margin-top:6px;font-size:13px}
 .card small{color:#aaa;font-size:11px}
 .ch-online{color:#00ff88;font-size:11px;margin-top:4px;font-weight:bold}
@@ -44,128 +44,83 @@ video{width:100%;max-width:1000px;display:block;margin:10px auto;height:auto;asp
 </head>
 <body>
 <header>
-  <h1>SET TOP BOX <span>FTA</span></h1>
-  <div class="status-bar">
-    <span>🕒 Time: <b id="liveClock">--:--:--</b></span>
-    <span>📺 Total Channels: <b id="totalChannels">0</b></span>
-    <span>🟢 Online: <b id="onlineCount">0</b></span>
-    <span>🔄 Auto-Updated: <b id="lastUpdated">Loading...</b></span>
-  </div>
+<h1>SET TOP BOX <span>FTA</span></h1>
+<div class="status-bar">
+<span>🕒 Time: <b id="liveClock">--:--:--</b></span>
+<span>📺 Total Channels: <b id="totalChannels">0</b></span>
+<span>🟢 Online: <b id="onlineCount">0</b></span>
+<span>🔄 Auto-Updated: <b id="lastUpdated">Loading...</b></span>
+</div>
 </header>
 <div class="video-wrap"><video id="video" controls autoplay muted playsinline preload="auto"></video></div>
 <div id="now">▶ Now: <b id="nowName">Koi Channel Select Karo</b> | Quality: <b id="curQuality">Auto (Original)</b> | Size: <b id="videoSize">-</b>
 <div id="channelOnline" style="color:#00ff88;font-size:13px;margin-top:4px;font-weight:bold">🟢 0 log is channel ko dekh rahe hai</div>
 <div id="epg">EPG: EPG URL se load ho raha hai...</div>
 </div>
+
 <div class="controls-row">
-  <select id="catSel" onchange="filterCat(this.value)"><option value="All">All Categories ▼</option></select>
-  <select id="lang" onchange="render()"><option value="All">All Languages ▼</option></select>
-  <select id="quality" onchange="setQuality(this.value)"><option value="-1">Auto Quality ▼</option></select>
+<select id="catSel" onchange="filterCat(this.value)"><option value="All">All Categories ▼</option></select>
+<select id="lang" onchange="render()"><option value="All">All Languages ▼</option></select>
+<select id="quality" onchange="setQuality(this.value)"><option value="-1">Auto Quality ▼</option></select>
 </div>
+
 <div style="display:flex;gap:8px;max-width:1000px;margin:8px auto;padding:0 10px;position:relative">
-  <div style="flex:1;position:relative">
-    <button id="vfBtn" onclick="toggleVF()" style="width:100%;padding:12px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:13px;cursor:pointer;white-space:nowrap">Video Format ▼</button>
-    <div id="vfMenu" style="display:none;position:absolute;left:0;right:0;top:48px;background:#222;border-radius:12px;overflow:hidden;z-index:99;border:1px solid #444">
-      <div onclick="setVideoFormat('original',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">Original</div>
-      <div onclick="setVideoFormat('fill',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">Fill / stretch</div>
-      <div onclick="setVideoFormat('zoom',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">Zoom</div>
-      <div onclick="setVideoFormat('16-9',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">16:9</div>
-      <div onclick="setVideoFormat('235',this)" style="padding:14px;cursor:pointer">2.35:1 widescreen</div>
-    </div>
-  </div>
-<button onclick="toggleTVGuide()" style="flex:1;padding:12px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:13px;cursor:pointer;white-space:nowrap"> TV GUIDE ▼</button>
+<select id="countrySel" onchange="render()" style="flex:1;min-width:0;padding:12px 4px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:12px;cursor:pointer;text-align:center;appearance:none;-webkit-appearance:none"><option value="All">All Countries ▼</option></select>
+<div style="flex:1;position:relative;min-width:0">
+<button id="vfBtn" onclick="toggleVF()" style="width:100%;padding:12px 4px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:12px;cursor:pointer;white-space:nowrap">Video Format ▼</button>
+<div id="vfMenu" style="display:none;position:absolute;left:0;right:0;top:48px;background:#222;border-radius:12px;overflow:hidden;z-index:99;border:1px solid #444">
+<div onclick="setVideoFormat('original',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">Original</div>
+<div onclick="setVideoFormat('fill',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">Fill / stretch</div>
+<div onclick="setVideoFormat('zoom',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">Zoom</div>
+<div onclick="setVideoFormat('16-9',this)" style="padding:14px;border-bottom:1px solid #333;cursor:pointer">16:9</div>
+<div onclick="setVideoFormat('235',this)" style="padding:14px;cursor:pointer">2.35:1 widescreen</div>
 </div>
+</div>
+<button onclick="toggleTVGuide()" style="flex:1;min-width:0;padding:12px 4px;border-radius:20px;border:none;background:#222;color:#fff;font-weight:bold;font-size:12px;cursor:pointer;white-space:nowrap">TV GUIDE ▼</button>
+</div>
+
 <div id="tvGuide"></div>
 <div class="grid" id="list"><p style="grid-column:1/-1;text-align:center;color:#888">Loading Channels...</p></div>
 <script>
 const video=document.getElementById('video');
-let hls=null, channels=[], epgData={}, curCat='All';
-let soundUnlocked=false;
-let curVideoFormat='original';
-const DEFAULT_M3U = "https://india-fta.github.io/fta/index.m3u";
-const DEFAULT_EPG = "https://india-fta.github.io/fta/epg.xml";
-function toggleVF(){ let m=document.getElementById('vfMenu'); m.style.display = m.style.display==='block' ? 'none' : 'block'; }
-function setVideoFormat(mode,el){
-  curVideoFormat = mode;
-  if(mode==='original'){ video.style.objectFit='contain'; video.style.aspectRatio='auto'; if(video.videoWidth) video.style.aspectRatio = video.videoWidth + " / " + video.videoHeight; }
-  if(mode==='fill'){ video.style.objectFit='fill'; video.style.aspectRatio='auto'; }
-  if(mode==='zoom'){ video.style.objectFit='cover'; video.style.aspectRatio='auto'; }
-  if(mode==='16-9'){ video.style.objectFit='contain'; video.style.aspectRatio='16 / 9'; }
-  if(mode==='235'){ video.style.objectFit='contain'; video.style.aspectRatio='2.35 / 1'; }
-  document.getElementById('vfBtn').innerText = 'Video Format ▼';
-  document.getElementById('vfMenu').style.display='none';
-  document.querySelectorAll('#vfMenu div').forEach(d=>d.style.color='#fff');
-  if(el) el.style.color='#ffcc00';
-}
-function toggleTVGuide(){
-  let box=document.getElementById('tvGuide'); let list=document.getElementById('list');
-  if(box.style.display==='block'){ box.style.display='none'; list.style.display='grid'; return; }
-  box.style.display='block'; list.style.display='none';
-  let html='<h3 style="text-align:center;padding:10px;color:#ffcc00">📺 TV GUIDE - Live Programs</h3>'; const now=new Date();
-  channels.forEach(c=>{
-    let list2 = epgData[cleanId(c.tvgName)] || epgData[cleanId(c.name)] || epgData[cleanId(c.tvgId)] || [];
-    let curProg = list2.find(p=>{ let s=parseEPGTime(p.start), e=parseEPGTime(p.stop); return now>=s && now<=e; });
-    let nextProg = list2.find(p=>parseEPGTime(p.start)>now);
-    html+=`<div class="tv-row" onclick='playByName("${c.name.replace(/"/g,"")}")'><img src="${c.logo}" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><b>${c.name}</b><span>▶ Now: ${curProg ? formatTime(curProg.start)+' - '+formatTime(curProg.stop)+' '+curProg.title : 'Program nahi mila'}</span><span style="color:#aaa">⏭️ Next: ${nextProg ? formatTime(nextProg.start)+' '+nextProg.title : '-'}</span></div><span style="color:#ffcc00;font-weight:bold">▶</span></div>`;
-  });
-  if(!channels.length) html+='<p style="text-align:center;color:#888">Channels load ho rahe hai...</p>';
-  box.innerHTML=html; box.scrollIntoView({behavior:'smooth'});
-}
-function playByName(name){ let ch=channels.find(c=>c.name===name); if(ch) play(ch); }
-const FIREBASE_DB_URL = "https://settop-box-fta-default-rtdb.asia-southeast1.firebasedatabase.app";
-const sessionId = "user_" + Math.random().toString(36).substr(2, 9);
-let currentChannelName = ""; let presenceInterval = null;
-function cleanChannelKey(name){ return (name||"").replace(/[^a-zA-Z0-9]/g,"_"); }
-async function joinChannel(channelName){
-  if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes("YOUR_FIREBASE")) return;
-  if(currentChannelName && currentChannelName !== channelName){ fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(currentChannelName)}/${sessionId}.json`, {method:"DELETE"}).catch(()=>{}); }
-  currentChannelName = channelName; if(presenceInterval) clearInterval(presenceInterval);
-  const ping = async () => { try{ const userUrl = `${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${sessionId}.json`; await fetch(userUrl, {method:"PUT", body: JSON.stringify(Date.now())}); const res = await fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}.json`); const data = await res.json(); let count = 0; if(data){ const now = Date.now(); for(let key in data){ if(now - data[key] < 30000) count++; else fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${key}.json`, {method:"DELETE"}).catch(()=>{}); } } document.getElementById("channelOnline").innerText = `🟢 ${count} log ${channelName} dekh rahe hai`; document.getElementById("onlineCount").innerText = count; }catch(e){} };
-  ping(); presenceInterval = setInterval(ping, 15000);
-  window.addEventListener("beforeunload", () => { navigator.sendBeacon(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${sessionId}.json?x-http-method-override=DELETE`); });
-}
-async function refreshAllOnline(){ if (!FIREBASE_DB_URL || FIREBASE_DB_URL.includes("YOUR_FIREBASE")) return; try{ const res = await fetch(`${FIREBASE_DB_URL}/online.json`); const data = await res.json(); if(!data) return; const now = Date.now(); for(let chName in data){ let count = 0; for(let key in data[chName]){ if(now - data[chName][key] < 30000) count++; } const el = document.getElementById("online-"+chName); if(el) el.innerText = `🟢 ${count} watching`; } }catch(e){} }
-setInterval(refreshAllOnline, 15000);
-function updateClock(){ const now = new Date(); document.getElementById('liveClock').innerText = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase(); }
-setInterval(updateClock, 1000); updateClock();
-async function fetchLastUpdate(){ try{ const res = await fetch('https://api.github.com/repos/settop-box/fta/commits?per_page=1&t='+Date.now()); const data = await res.json(); if(data && data[0] && data[0].commit){ const d = new Date(data[0].commit.committer.date); const timeStr = d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase(); const dateStr = d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }); document.getElementById('lastUpdated').innerText = dateStr + ", " + timeStr; } else { document.getElementById('lastUpdated').innerText = "Hourly"; } }catch(e){ document.getElementById('lastUpdated').innerText = "Hourly"; } }
+let hls=null,channels=[],epgData={},curCat='All',soundUnlocked=false,curVideoFormat='original';
+const DEFAULT_M3U="https://india-fta.github.io/fta/index.m3u";
+const DEFAULT_EPG="https://india-fta.github.io/fta/epg.xml";
+function toggleVF(){let m=document.getElementById('vfMenu');m.style.display=m.style.display==='block'?'none':'block';}
+function setVideoFormat(mode,el){curVideoFormat=mode;if(mode==='original'){video.style.objectFit='contain';video.style.aspectRatio='auto';if(video.videoWidth)video.style.aspectRatio=video.videoWidth+" / "+video.videoHeight;}if(mode==='fill'){video.style.objectFit='fill';video.style.aspectRatio='auto';}if(mode==='zoom'){video.style.objectFit='cover';video.style.aspectRatio='auto';}if(mode==='16-9'){video.style.objectFit='contain';video.style.aspectRatio='16 / 9';}if(mode==='235'){video.style.objectFit='contain';video.style.aspectRatio='2.35 / 1';}document.getElementById('vfMenu').style.display='none';document.querySelectorAll('#vfMenu div').forEach(d=>d.style.color='#fff');if(el)el.style.color='#ffcc00';}
+function toggleTVGuide(){let box=document.getElementById('tvGuide'),list=document.getElementById('list');if(box.style.display==='block'){box.style.display='none';list.style.display='grid';return;}box.style.display='block';list.style.display='none';let html='<h3 style="text-align:center;padding:10px;color:#ffcc00">📺 TV GUIDE - Live Programs</h3>';const now=new Date();channels.forEach(c=>{let l=epgData[cleanId(c.tvgName)]||epgData[cleanId(c.name)]||epgData[cleanId(c.tvgId)]||[];let cur=l.find(p=>now>=parseEPGTime(p.start)&&now<=parseEPGTime(p.stop));let nxt=l.find(p=>parseEPGTime(p.start)>now);html+=`<div class="tv-row" onclick='playByName("${c.name.replace(/"/g,"")}")'><img src="${c.logo}" onerror="this.style.display='none'"><div style="flex:1;min-width:0"><b>${c.name} (${c.country})</b><span>▶ Now: ${cur?formatTime(cur.start)+' - '+formatTime(cur.stop)+' '+cur.title:'Program nahi mila'}</span><span style="color:#aaa">⏭️ Next: ${nxt?formatTime(nxt.start)+' '+nxt.title:'-'}</span></div><span style="color:#ffcc00;font-weight:bold">▶</span></div>`;});box.innerHTML=html;box.scrollIntoView({behavior:'smooth'});}
+function playByName(n){let ch=channels.find(c=>c.name===n);if(ch)play(ch);}
+const FIREBASE_DB_URL="https://settop-box-fta-default-rtdb.asia-southeast1.firebasedatabase.app";
+const sessionId="user_"+Math.random().toString(36).substr(2,9);
+let currentChannelName="",presenceInterval=null;
+function cleanChannelKey(n){return(n||"").replace(/[^a-zA-Z0-9]/g,"_");}
+async function joinChannel(channelName){if(currentChannelName&&currentChannelName!==channelName)fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(currentChannelName)}/${sessionId}.json`,{method:"DELETE"}).catch(()=>{});currentChannelName=channelName;if(presenceInterval)clearInterval(presenceInterval);const ping=async()=>{try{await fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${sessionId}.json`,{method:"PUT",body:JSON.stringify(Date.now())});const res=await fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}.json`);const data=await res.json();let count=0;if(data){const now=Date.now();for(let k in data){if(now-data[k]<30000)count++;else fetch(`${FIREBASE_DB_URL}/online/${cleanChannelKey(channelName)}/${k}.json`,{method:"DELETE"}).catch(()=>{});}}document.getElementById("channelOnline").innerText=`🟢 ${count} log ${channelName} dekh rahe hai`;document.getElementById("onlineCount").innerText=count;}catch(e){}};ping();presenceInterval=setInterval(ping,15000);}
+async function refreshAllOnline(){try{const res=await fetch(`${FIREBASE_DB_URL}/online.json`);const data=await res.json();if(!data)return;const now=Date.now();for(let ch in data){let count=0;for(let k in data[ch])if(now-data[ch][k]<30000)count++;const el=document.getElementById("online-"+ch);if(el)el.innerText=`🟢 ${count} watching`;}}catch(e){}}
+setInterval(refreshAllOnline,15000);
+function updateClock(){document.getElementById('liveClock').innerText=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).toUpperCase();}
+setInterval(updateClock,1000);updateClock();
+async function fetchLastUpdate(){try{const res=await fetch('https://api.github.com/repos/india-fta/fta/commits?per_page=1&t='+Date.now());const data=await res.json();if(data&&data[0]){const d=new Date(data[0].commit.committer.date);document.getElementById('lastUpdated').innerText=d.toLocaleDateString('en-IN',{day:'2-digit',month:'short'})+", "+d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:true}).toUpperCase();}else document.getElementById('lastUpdated').innerText="Hourly";}catch(e){document.getElementById('lastUpdated').innerText="Hourly";}}
 fetchLastUpdate();
-function unlockSound(){ if(soundUnlocked) return; soundUnlocked = true; video.muted = false; video.volume = 1; video.play().catch(()=>{}); }
-['click','touchstart','pointerdown','keydown','scroll','wheel'].forEach(ev=>{ document.addEventListener(ev, unlockSound, {passive:true}); });
-video.addEventListener('loadedmetadata', ()=>{ if(video.videoWidth && video.videoHeight){ document.getElementById('videoSize').innerText = video.videoWidth + "x" + video.videoHeight; if(curVideoFormat==='original'){ video.style.aspectRatio = video.videoWidth + " / " + video.videoHeight; } } });
-
-// ✅ AUTO UPDATE M3U - ORIGINAL LINK WAHI RAHEGA, ANDAR SE NAYA AAYEGA
-async function loadM3U(url, isAuto=false){
-  if(!url || url.includes("PASTE")){ return; }
-  try{
-    const res=await fetch(url + '?t=' + Date.now());
-    const text=await res.text(); channels=parseM3U(text);
-    document.getElementById('totalChannels').innerText = channels.length;
-    buildFilters(); render();
-    if(!isAuto && channels.length) play(channels[0]);
-  }catch(e){ if(!isAuto) document.getElementById('list').innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888">M3U Load nahi hua</p>'; }
-}
-function parseM3U(text){ const lines=text.split("\n"); let list=[], cur=null; lines.forEach(l=>{ l=l.trim(); if(l.startsWith("#EXTINF")){ const name=l.split(",").pop()||"Channel"; const logo=(l.match(/tvg-logo="([^"]*)"/)||[])[1]||"https://i.ibb.co/p6gqcMHd/IMG-20261215-WA8582.jpg"; const grp=(l.match(/group-title="([^"]*)"/)||[])[1]||"Live TV"; const tvgId=(l.match(/tvg-id="([^"]*)"/)||[])[1]||name; const tvgName=(l.match(/tvg-name="([^"]*)"/)||[])[1]||name; const tvgLang=(l.match(/tvg-language="([^"]*)"/)||[])[1]||""; cur={name, logo, cat:grp, lang:detectLang(name, grp, tvgLang), tvgId, tvgName}; } else if(l.startsWith("http") && cur){ cur.url=l; list.push(cur); cur=null; } }); return list; }
-function detectLang(name, grp, tvgLang){ let s = (name+" "+grp+" "+tvgLang).toLowerCase(); let n = name.toLowerCase(); if(s.includes("hindi") || s.includes("hind")) return "Hindi"; if(s.includes("tamil")) return "Tamil"; if(s.includes("telugu")) return "Telugu"; if(s.includes("bengali") || s.includes("bangla")) return "Bengali"; if(s.includes("marathi")) return "Marathi"; if(s.includes("gujarati") || s.includes("guj")) return "Gujarati"; if(s.includes("punjabi")) return "Punjabi"; if(s.includes("malayalam")) return "Malayalam"; if(s.includes("kannada")) return "Kannada"; if(s.includes("urdu")) return "Urdu"; if(s.includes("odia") || s.includes("oriya")) return "Odia"; if(s.includes("assamese")) return "Assamese"; if(s.includes("bhojpuri")) return "Bhojpuri"; return "Hindi"; }
-function cleanId(s){ return (s||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
-async function loadEPG(url){ if(!url || url.includes("PASTE")){ return; } try{ const res=await fetch(url + '?t=' + Date.now()); const text=await res.text(); const xml=new DOMParser().parseFromString(text,"text/xml"); if(xml.querySelector("parsererror")){ document.getElementById('epg').innerText="EPG: File kharab hai - XML Error"; return; } xml.querySelectorAll("programme").forEach(p=>{ const ch=p.getAttribute("channel"); const key=cleanId(ch); if(!epgData[key]) epgData[key]=[]; const title=(p.querySelector("title")?.textContent||"").trim(); const start=p.getAttribute("start"); const stop=p.getAttribute("stop"); const isDup = epgData[key].some(x => x.start===start && x.title===title); if(isDup) return; const icon = p.querySelector("icon")?.getAttribute("src") || ""; epgData[key].push({ start, stop, title, desc:p.querySelector("desc")?.textContent||"", icon:icon }); }); xml.querySelectorAll("channel").forEach(c=>{ const id=cleanId(c.getAttribute("id")); const dname=c.querySelector("display-name")?.textContent||""; if(dname && epgData[id] && !epgData[cleanId(dname)]) epgData[cleanId(dname)]=epgData[id]; }); for(let k in epgData){ epgData[k].sort((a,b)=>parseEPGTime(a.start)-parseEPGTime(b.start)); let cleaned=[]; epgData[k].forEach(p=>{ let last = cleaned[cleaned.length-1]; if(last && last.title===p.title && last.stop===p.start){ last.stop = p.stop; if(!last.icon && p.icon) last.icon = p.icon; if(!last.desc && p.desc) last.desc = p.desc; } else { cleaned.push({...p}); } }); epgData[k]=cleaned; } updateEPG(); }catch(e){ document.getElementById('epg').innerText="EPG: Load nahi hua - "+e.message; } }
-function updateEPG(){ const cur=document.getElementById('nowName').textContent; const ch=channels.find(c=>c.name===cur); if(!ch) return; const list = epgData[cleanId(ch.tvgName)] || epgData[cleanId(ch.name)] || epgData[cleanId(ch.tvgId)] || epgData[ch.tvgName] || epgData[ch.name] || []; if(!list.length){ document.getElementById('epg').innerText="EPG: Is channel ka EPG nahi mila"; return; } const now=new Date(); let curIdx = list.findIndex(p=>{ const s=parseEPGTime(p.start), e=parseEPGTime(p.stop); return now>=s && now<=e; }); if(curIdx===-1){ curIdx = list.findIndex(p=>parseEPGTime(p.start)>now); if(curIdx===-1) curIdx=0; const prog = list[curIdx]; const pic = prog.icon || ch.logo || ""; document.getElementById('epg').innerHTML = `<div class="epg-box">${pic ? `<img src="${pic}" onerror="this.style.display='none'">` : ``}<div class="epg-text"><div class="epg-now">📺 Next: ${formatTime(prog.start)} - ${formatTime(prog.stop)} ${prog.title}</div>${prog.desc ? `<div class="epg-desc">${prog.desc}</div>` : ``}</div></div>`; return; } const prog=list[curIdx]; let next=null; for(let i=curIdx+1; i<list.length; i++){ if(list[i].title !== prog.title){ next=list[i]; break; } } const pic = prog.icon || ch.logo || ""; document.getElementById('epg').innerHTML = `<div class="epg-box">${pic ? `<img src="${pic}" onerror="this.style.display='none'">` : ``}<div class="epg-text"><div class="epg-now">📺 Now: ${formatTime(prog.start)} - ${formatTime(prog.stop)} ${prog.title}</div>${next ? `<div class="epg-next">⏭️ Next: ${formatTime(next.start)} - ${formatTime(next.stop)} ${next.title}</div>` : ``}${prog.desc ? `<div class="epg-desc">${prog.desc}</div>` : ``}</div></div>`; }
-function formatTime(t){ let d=parseEPGTime(t); let h=d.getHours(); let m=d.getMinutes().toString().padStart(2,'0'); let ampm = h>=12 ? "PM" : "AM"; let h12 = h%12; if(h12===0) h12=12; return h12+":"+m+" "+ampm; }
-function parseEPGTime(t){ if(!t) return new Date(); t=t.trim(); let m = t.match(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*([+-]\d{4})?/); if(!m) return new Date(); let y=m[1], mo=m[2], d=m[3], h=m[4], mi=m[5], s=m[6]||"00"; let tz=m[7]||"+0000"; let tzStr = tz.slice(0,3)+":"+tz.slice(3); return new Date(`${y}-${mo}-${d}T${h}:${mi}:${s}${tzStr}`); }
-function play(ch){ window.scrollTo({ top: 0, behavior: 'smooth' }); joinChannel(ch.name); document.getElementById('nowName').innerText=ch.name; document.getElementById('curQuality').innerText="Auto (Original)"; document.getElementById('videoSize').innerText="-"; updateEPG(); if(hls){hls.destroy();hls=null;} if(!soundUnlocked){ video.muted = true; } else { video.muted = false; video.volume = 1; } if(Hls.isSupported()){ hls=new Hls({ autoStartLoad:true, startLevel:-1, maxMaxBufferLength:30 }); hls.loadSource(ch.url); hls.attachMedia(video); hls.on(Hls.Events.MANIFEST_PARSED,()=>{ video.play().catch(()=>{ video.muted = true; video.play().catch(()=>{}); }); buildQualityMenu(); hls.currentLevel=-1; }); hls.on(Hls.Events.LEVEL_SWITCHED,(e,data)=>{ const lvl=hls.levels[data.level]; if(lvl) document.getElementById('curQuality').innerText = lvl.height+"p ("+Math.round(lvl.bitrate/1000)+" kbps)"; }); } else if(video.canPlayType('application/vnd.apple.mpegurl')){ video.src=ch.url; video.play().catch(()=>{ video.muted=true; video.play().catch(()=>{}); }); } }
-function buildQualityMenu(){ const sel=document.getElementById('quality'); if(!hls || !hls.levels.length){ sel.innerHTML='<option value="-1">Auto Quality ▼</option>'; return; } let levels=hls.levels.map((l,i)=>({i, h:l.height||0, b:l.bitrate||0})); levels.sort((a,b)=>b.h-a.h); let seen=new Set(); levels=levels.filter(l=>{ if(seen.has(l.h)) return false; seen.add(l.h); return true; }); sel.innerHTML='<option value="-1">Auto Quality ▼</option>'; levels.forEach(l=>{ const o=document.createElement('option'); o.value=l.i; o.innerText = l.h+"p" + (l.h>=1080 ? " - Full HD" : l.h>=720 ? " - HD" : ""); sel.appendChild(o); }); }
-function setQuality(v){ if(!hls) return; v=parseInt(v); hls.currentLevel=v; if(v===-1) document.getElementById('curQuality').innerText="Auto (Original)"; else { const lvl=hls.levels[v]; if(lvl) document.getElementById('curQuality').innerText=lvl.height+"p"; } }
-function buildFilters(){ const cats=[...new Set(channels.map(c=>c.cat))]; const langs=[...new Set(channels.map(c=>c.lang))]; langs.sort(); const catSel=document.getElementById('catSel'); catSel.innerHTML='<option value="All">All Categories ▼</option>'; cats.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.innerText=c; catSel.appendChild(o); }); const langSel=document.getElementById('lang'); langSel.innerHTML='<option value="All">All Languages ▼</option>'; langs.forEach(l=>{ const o=document.createElement('option'); o.value=l; o.innerText=l; langSel.appendChild(o); }); }
-function filterCat(c){ curCat=c; render(); }
-function render(){ const lang=document.getElementById('lang').value; const box=document.getElementById('list'); box.innerHTML=''; const filtered = channels.filter(c=>(curCat==='All'||c.cat===curCat)&&(lang==='All'||c.lang===lang)); filtered.forEach(c=>{ const d=document.createElement('div'); d.className='card'; d.innerHTML=`<div class="logo-box"><img src="${c.logo}" onerror="this.src='https://ibb.co'"></div><b>${c.name}</b><small>${c.cat} • ${c.lang} • Auto</small><div class="ch-online" id="online-${cleanChannelKey(c.name)}">🟢 0 watching</div>`; d.onclick=()=>play(c); box.appendChild(d); }); if(!box.innerHTML) box.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888">Koi channel nahi mila</p>'; refreshAllOnline(); }
-if(!DEFAULT_M3U.includes("PASTE")) loadM3U(DEFAULT_M3U);
-if(!DEFAULT_EPG.includes("PASTE")) loadEPG(DEFAULT_EPG);
-// ✅ AUTO UPDATE - Har 30 Minute me naya M3U + EPG, Video nahi rukega, Link wahi Original
-setInterval(()=>{
-  if(!DEFAULT_M3U.includes("PASTE")) loadM3U(DEFAULT_M3U, true);
-  if(!DEFAULT_EPG.includes("PASTE")) loadEPG(DEFAULT_EPG);
-  fetchLastUpdate();
-}, 30*60*1000);
+function unlockSound(){if(soundUnlocked)return;soundUnlocked=true;video.muted=false;video.volume=1;video.play().catch(()=>{});}
+['click','touchstart','pointerdown','keydown','scroll','wheel'].forEach(ev=>document.addEventListener(ev,unlockSound,{passive:true}));
+video.addEventListener('loadedmetadata',()=>{if(video.videoWidth){document.getElementById('videoSize').innerText=video.videoWidth+"x"+video.videoHeight;if(curVideoFormat==='original')video.style.aspectRatio=video.videoWidth+" / "+video.videoHeight;}});
+async function loadM3U(url,isAuto=false){try{const res=await fetch(url+'?t='+Date.now());channels=parseM3U(await res.text());document.getElementById('totalChannels').innerText=channels.length;buildFilters();render();if(!isAuto&&channels.length)play(channels[0]);}catch(e){if(!isAuto)document.getElementById('list').innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888">M3U Load nahi hua</p>';}}
+function parseM3U(text){let list=[],cur=null;text.split("\n").forEach(l=>{l=l.trim();if(l.startsWith("#EXTINF")){const name=l.split(",").pop()||"Channel";const logo=(l.match(/tvg-logo="([^"]*)"/)||[])[1]||"";const grp=(l.match(/group-title="([^"]*)"/)||[])[1]||"Live TV";const tvgId=(l.match(/tvg-id="([^"]*)"/)||[])[1]||name;const tvgName=(l.match(/tvg-name="([^"]*)"/)||[])[1]||name;const tvgLang=(l.match(/tvg-language="([^"]*)"/)||[])[1]||"";const country=((l.match(/tvg-country="([^"]*)"/)||[])[1]||"IN").toUpperCase();cur={name,logo,cat:grp,lang:detectLang(name,grp,tvgLang),country,tvgId,tvgName};}else if(l.startsWith("http")&&cur){cur.url=l;list.push(cur);cur=null;}});return list;}
+function detectLang(name,grp,tvgLang){let s=(name+" "+grp+" "+tvgLang).toLowerCase();if(s.includes("tamil"))return"Tamil";if(s.includes("telugu"))return"Telugu";if(s.includes("bengali")||s.includes("bangla"))return"Bengali";if(s.includes("marathi"))return"Marathi";if(s.includes("gujarati"))return"Gujarati";if(s.includes("punjabi"))return"Punjabi";if(s.includes("malayalam"))return"Malayalam";if(s.includes("kannada"))return"Kannada";if(s.includes("urdu"))return"Urdu";if(s.includes("odia"))return"Odia";if(s.includes("assamese"))return"Assamese";if(s.includes("bhojpuri"))return"Bhojpuri";if(s.includes("english"))return"English";return"Hindi";}
+function countryName(code){const map={IN:"🇮🇳 India (IN)",US:"🇺🇸 USA (US)",UK:"🇬🇧 UK (UK)",GB:"🇬🇧 UK (GB)",CA:"🇨🇦 Canada (CA)",AE:"🇦🇪 UAE (AE)",PK:"🇵🇰 Pakistan (PK)",BD:"🇧🇩 Bangladesh (BD)",NP:"🇳🇵 Nepal (NP)"};return map[code]||code;}
+function cleanId(s){return(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");}
+async function loadEPG(url){try{const res=await fetch(url+'?t='+Date.now());const xml=new DOMParser().parseFromString(await res.text(),"text/xml");if(xml.querySelector("parsererror")){document.getElementById('epg').innerText="EPG: File kharab hai";return;}epgData={};xml.querySelectorAll("programme").forEach(p=>{const key=cleanId(p.getAttribute("channel"));if(!epgData[key])epgData[key]=[];const title=(p.querySelector("title")?.textContent||"").trim(),start=p.getAttribute("start"),stop=p.getAttribute("stop");if(epgData[key].some(x=>x.start===start&&x.title===title))return;epgData[key].push({start,stop,title,desc:p.querySelector("desc")?.textContent||"",icon:p.querySelector("icon")?.getAttribute("src")||""});});xml.querySelectorAll("channel").forEach(c=>{const id=cleanId(c.getAttribute("id")),d=c.querySelector("display-name")?.textContent||"";if(d&&epgData[id]&&!epgData[cleanId(d)])epgData[cleanId(d)]=epgData[id];});for(let k in epgData)epgData[k].sort((a,b)=>parseEPGTime(a.start)-parseEPGTime(b.start));updateEPG();}catch(e){document.getElementById('epg').innerText="EPG: Load nahi hua";}}
+function updateEPG(){const ch=channels.find(c=>c.name===document.getElementById('nowName').textContent);if(!ch)return;const list=epgData[cleanId(ch.tvgName)]||epgData[cleanId(ch.name)]||epgData[cleanId(ch.tvgId)]||[];if(!list.length){document.getElementById('epg').innerText="EPG: Is channel ka EPG nahi mila";return;}const now=new Date();let i=list.findIndex(p=>now>=parseEPGTime(p.start)&&now<=parseEPGTime(p.stop));if(i===-1)i=Math.max(0,list.findIndex(p=>parseEPGTime(p.start)>now));const prog=list[i],next=list.slice(i+1).find(p=>p.title!==prog.title),pic=prog.icon||ch.logo;document.getElementById('epg').innerHTML=`<div class="epg-box">${pic?`<img src="${pic}" onerror="this.style.display='none'">`:``}<div class="epg-text"><div class="epg-now">📺 Now: ${formatTime(prog.start)} - ${formatTime(prog.stop)} ${prog.title}</div>${next?`<div class="epg-next">⏭️ Next: ${formatTime(next.start)} - ${formatTime(next.stop)} ${next.title}</div>`:``}${prog.desc?`<div class="epg-desc">${prog.desc}</div>`:``}</div></div>`;}
+function formatTime(t){let d=parseEPGTime(t),h=d.getHours(),m=String(d.getMinutes()).padStart(2,'0');return(h%12||12)+":"+m+" "+(h>=12?"PM":"AM");}
+function parseEPGTime(t){if(!t)return new Date();let m=t.trim().match(/(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})(\d{2})?\s*([+-]\d{4})?/);if(!m)return new Date();let tz=m[7]||"+0000";return new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]||"00"}${tz.slice(0,3)}:${tz.slice(3)}`);}
+function play(ch){window.scrollTo({top:0,behavior:'smooth'});joinChannel(ch.name);document.getElementById('nowName').innerText=ch.name;document.getElementById('curQuality').innerText="Auto (Original)";document.getElementById('videoSize').innerText="-";updateEPG();if(hls){hls.destroy();hls=null;}video.muted=!soundUnlocked;if(Hls.isSupported()){hls=new Hls({autoStartLoad:true,startLevel:-1,maxMaxBufferLength:30});hls.loadSource(ch.url);hls.attachMedia(video);hls.on(Hls.Events.MANIFEST_PARSED,()=>{video.play().catch(()=>{video.muted=true;video.play().catch(()=>{});});buildQualityMenu();});hls.on(Hls.Events.LEVEL_SWITCHED,(e,d)=>{const l=hls.levels[d.level];if(l)document.getElementById('curQuality').innerText=l.height+"p ("+Math.round(l.bitrate/1000)+" kbps)";});}else if(video.canPlayType('application/vnd.apple.mpegurl')){video.src=ch.url;video.play().catch(()=>{});}}
+function buildQualityMenu(){const sel=document.getElementById('quality');sel.innerHTML='<option value="-1">Auto Quality ▼</option>';if(!hls)return;let seen=new Set();hls.levels.map((l,i)=>({i,h:l.height})).sort((a,b)=>b.h-a.h).forEach(l=>{if(seen.has(l.h))return;seen.add(l.h);const o=document.createElement('option');o.value=l.i;o.innerText=l.h+"p"+(l.h>=1080?" - Full HD":l.h>=720?" - HD":"");sel.appendChild(o);});}
+function setQuality(v){if(!hls)return;hls.currentLevel=parseInt(v);document.getElementById('curQuality').innerText=v==-1?"Auto (Original)":hls.levels[v].height+"p";}
+function buildFilters(){const fill=(id,vals,label,fmt)=>{const s=document.getElementById(id),old=s.value;s.innerHTML=`<option value="All">${label} ▼</option>`;vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.innerText=fmt?fmt(v):v;s.appendChild(o);});s.value=[...s.options].some(o=>o.value===old)?old:'All';return s.value;};curCat=fill('catSel',[...new Set(channels.map(c=>c.cat))],'All Categories');fill('lang',[...new Set(channels.map(c=>c.lang))].sort(),'All Languages');fill('countrySel',[...new Set(channels.map(c=>c.country))].sort(),'All Countries',countryName);}
+function filterCat(c){curCat=c;render();}
+function render(){const lang=document.getElementById('lang').value,country=document.getElementById('countrySel').value,box=document.getElementById('list');box.innerHTML='';channels.filter(c=>(curCat==='All'||c.cat===curCat)&&(lang==='All'||c.lang===lang)&&(country==='All'||c.country===country)).forEach(c=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="logo-box"><img src="${c.logo}" onerror="this.style.display='none'"></div><b>${c.name}</b><small>${c.cat} • ${c.lang} • ${countryName(c.country)}</small><div class="ch-online" id="online-${cleanChannelKey(c.name)}">🟢 0 watching</div>`;d.onclick=()=>play(c);box.appendChild(d);});if(!box.innerHTML)box.innerHTML='<p style="grid-column:1/-1;text-align:center;color:#888">Koi channel nahi mila</p>';refreshAllOnline();}
+loadM3U(DEFAULT_M3U);loadEPG(DEFAULT_EPG);
+setInterval(()=>{loadM3U(DEFAULT_M3U,true);loadEPG(DEFAULT_EPG);fetchLastUpdate();},30*60*1000);
 </script>
 </body>
 </html>
