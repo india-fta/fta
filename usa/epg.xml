@@ -6,6 +6,18 @@
     <url>https://www.zee5.com/</url>
     <display-name lang="en">and TV</display-name>
   </channel>
+  <channel id="Sony.KAL.us2">
+    <icon src="http://dtil.tmsimg.com/assets/s122195_ll_h15_aa.png?w=360&amp;h=270" />
+    <icon src="http://dtil.tmsimg.com/assets/s122195_ll_h15_aa.png?w=360&amp;h=270" />
+    <url>http://www.tmsapi.com</url>
+    <display-name lang="en">Sony KAL</display-name>
+  </channel>
+  <channel id="Zee.TV.us2">
+    <icon src="http://dtil.tmsimg.com/assets/GNLZZGG0022ZP77.png?w=360&amp;h=270" />
+    <icon src="http://dtil.tmsimg.com/assets/GNLZZGG0022ZP77.png?w=360&amp;h=270" />
+    <url>http://www.tmsapi.com</url>
+    <display-name lang="en">Zee TV</display-name>
+  </channel>
 
   <programme channel="and.TV.us2" start="20261224000000 +0530" stop="20261224003000 +0530">
     <title lang="en">Zee Music Songs</title>
