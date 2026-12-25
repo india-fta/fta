@@ -23,7 +23,7 @@ jobs:
           python-version: '3.11'
 
       - name: Run EPG Merger Script
-        run: python merge_epg.py
+        run: python filter_epg.py
 
       - name: Commit and Push to main branch
         run: |
