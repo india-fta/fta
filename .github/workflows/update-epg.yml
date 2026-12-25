@@ -1,4 +1,4 @@
-name: Auto Update EPG to gh-pages
+name: Auto Update EPG (Main & gh-pages)
 
 on:
   schedule:
@@ -25,16 +25,23 @@ jobs:
       - name: Run EPG Merger Script
         run: python merge_epg.py
 
+      - name: Commit and Push to main branch
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add epg.xml epg.xml.gz
+          git commit -m "Auto-update EPG on main" || exit 0
+          git push
+
       - name: Prepare files for gh-pages
         run: |
           mkdir output
-          mv epg.xml output/
-          mv epg.xml.gz output/
+          cp epg.xml output/
+          cp epg.xml.gz output/
 
       - name: Deploy to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./output
-          force_orphan: true # Yeh gh-pages branch ki purani history clean rakhega taaki repo heavy na ho
-          
+          force_orphan: true
