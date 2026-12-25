@@ -1,0 +1,40 @@
+name: Auto Update EPG to gh-pages
+
+on:
+  schedule:
+    # Har 6 ghante mein run hoga
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run EPG Merger Script
+        run: python merge_epg.py
+
+      - name: Prepare files for gh-pages
+        run: |
+          mkdir output
+          mv epg.xml output/
+          mv epg.xml.gz output/
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          force_orphan: true # Yeh gh-pages branch ki purani history clean rakhega taaki repo heavy na ho
+          
