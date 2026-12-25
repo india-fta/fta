@@ -1,20 +1,18 @@
-name: Auto Update EPG FAST
+name: Update FTA EPG
 
 on:
   schedule:
-    # Har 6 ghante mein run hoga
-    - cron: '0 */6 * * *'
+    - cron: '0 */12 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout main branch
+      - name: Checkout FTA Repo
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -22,26 +20,13 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run EPG Merger Script
+      - name: Generate EPG
         run: python build_epg.py
 
-      - name: Commit and Push to main branch
+      - name: Push to FTA Repo
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@https://github.com"
-          git add epg.xml epg.xml.gz
-          git commit -m "Auto-update EPG on main" || exit 0
+          git add epg.xml.gz
+          git commit -m "Auto update FTA EPG" || exit 0
           git push
-
-      - name: Prepare files for gh-pages
-        run: |
-          mkdir output
-          cp epg.xml output/
-          cp epg.xml.gz output/
-
-      - name: Deploy to gh-pages branch
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./output
-          force_orphan: true
