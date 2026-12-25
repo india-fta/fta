@@ -1,22 +1,21 @@
-name: Auto Update EPG (Main & gh-pages)
+name: Auto Update EPG
 
 on:
   schedule:
+    # Har 6 ghante mein run hoga (UTC time ke hisaab se)
     - cron: '0 */6 * * *'
-  workflow_dispatch:
+  workflow_dispatch: # Taaki aap manually bhi button dabakar run kar sakein
 
 permissions:
   contents: write
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout main branch
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,26 +25,11 @@ jobs:
       - name: Run EPG Merger Script
         run: python merge_epg.py
 
-      - name: Commit and Push to main & gh-pages
+      - name: Commit and Push updated EPG
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@https://github.com"
-          
-          # 1. Main branch par update karein
           git add epg.xml epg.xml.gz
-          git commit -m "Auto-update EPG" || echo "No changes to commit"
-          git push origin main
+          git commit -m "Auto-update EPG" || exit 0
+          git push
           
-          # 2. Files ko temporary folder mein backup karein
-          mkdir -p /tmp/epg_out
-          cp epg.xml /tmp/epg_out/
-          cp epg.xml.gz /tmp/epg_out/
-          
-          # 3. gh-pages branch par switch karke push karein
-          git checkout --orphan gh-pages
-          git rm -rf .
-          cp /tmp/epg_out/epg.xml .
-          cp /tmp/epg_out/epg.xml.gz .
-          git add epg.xml epg.xml.gz
-          git commit -m "Deploy EPG to gh-pages"
-          git push -f origin gh-pages
