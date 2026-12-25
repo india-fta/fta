@@ -1,20 +1,20 @@
-name: Auto Update EPG
+name: Auto Update EPG (Main & gh-pages)
 
 on:
   schedule:
-    # Har 6 ghante mein run hoga (UTC time ke hisaab se)
+    # Har 6 ghante mein run hoga
     - cron: '0 */6 * * *'
-  workflow_dispatch: # Taaki aap manually bhi button dabakar run kar sakein
+  workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  build:
+  build-and-deploy:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout main branch
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -25,11 +25,23 @@ jobs:
       - name: Run EPG Merger Script
         run: python merge_epg.py
 
-      - name: Commit and Push updated EPG
+      - name: Commit and Push to main branch
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@https://github.com"
           git add epg.xml epg.xml.gz
-          git commit -m "Auto-update EPG" || exit 0
+          git commit -m "Auto-update EPG on main" || exit 0
           git push
-          
+
+      - name: Prepare files for gh-pages
+        run: |
+          mkdir output
+          cp epg.xml output/
+          cp epg.xml.gz output/
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./output
+          force_orphan: true
