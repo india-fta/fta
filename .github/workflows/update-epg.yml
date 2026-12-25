@@ -1,4 +1,4 @@
-name: Auto Update EPG (Main & gh-pages)
+name: Auto Update EPG FAST
 
 on:
   schedule:
@@ -23,7 +23,7 @@ jobs:
           python-version: '3.11'
 
       - name: Run EPG Merger Script
-        run: python filter_epg.py
+        run: python build_epg.py
 
       - name: Commit and Push to main branch
         run: |
