@@ -3,15 +3,14 @@ import gzip
 import xml.etree.ElementTree as ET
 from xml.dom import minidom
 
+# दोनों चैनलों का ओरिजिनल 24-घंटे का डेटा
 CHANNELS_DATA = [
     {
-        "id": "9XM.in",
+        "id": "9xm.in",
         "name": "9XM",
-        "name_local": "9एक्सएम",
-        "lang_code": "hi",
-        "category_2": "Bollywood Music",
-        "logo": "http://9xm.in",
-        "default_poster": "http://9xm.in",
+        "name_hi": "9एक्सएम",
+        "logo": "https://wikimedia.org",
+        "default_poster": "https://9xm.in",
         "slots": [
             ("00:00", "05:00", "9xm Raat Bhar", "A compilation of some of the most popular Hindi songs by famous recording artists, played in succession."),
             ("05:00", "06:00", "9XM Music Idhar Hai", "Hit songs composed by renowned artists and musicians played back-to-back along with popular animated jokes."),
@@ -28,13 +27,11 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9XJalwa.in",
+        "id": "9xjalwa.in",
         "name": "9X Jalwa",
-        "name_local": "9एक्स जलवा",
-        "lang_code": "hi",
-        "category_2": "Retro Bollywood",
-        "logo": "http://9xjalwa.in",
-        "default_poster": "http://9xjalwa.in",
+        "name_hi": "9एक्स जलवा",
+        "logo": "https://wikimedia.org",
+        "default_poster": "https://9xjalwa.in",
         "slots": [
             ("00:00", "06:00", "Raat Bhar", "Enjoy non-stop evergreen retro Hindi songs and golden melodies all night long."),
             ("06:00", "09:00", "Jalwa Classics", "A nostalgic collection of timeless 70s, 80s, and 90s Bollywood superhit songs."),
@@ -45,11 +42,9 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9XJhakaas.in",
+        "id": "9xjhakaas.in",
         "name": "9X Jhakaas",
-        "name_local": "9एक्स झकास",
-        "lang_code": "mr",
-        "category_2": "Marathi Music",
+        "name_hi": "9एक्स झकास",
         "logo": "https://9xjhakaas.in",
         "default_poster": "https://9xjhakaas.in",
         "slots": [
@@ -72,11 +67,9 @@ CHANNELS_DATA = [
         ]
     },
     {
-        "id": "9XTashan.in",
+        "id": "9xtashan.in",
         "name": "9X Tashan",
-        "name_local": "9एक्स टशन",
-        "lang_code": "pa",
-        "category_2": "Punjabi Music",
+        "name_hi": "9एक्स टशन",
         "logo": "https://9xtashan.in",
         "default_poster": "https://9xtashan.in",
         "slots": [
@@ -123,16 +116,17 @@ def split_into_30_min_slots(start_str, stop_str):
 def generate_combined_epg(days=7):
     tv = ET.Element("tv", {
         "generator-info-name": "9X-Network-EPG",
-        "source-info-name": "9XM, 9X Jalwa, 9X Jhakaas & 9X Tashan TV Guide"
+        "source-info-name": "9XM & 9X Jalwa TV Guide"
     })
 
     for ch in CHANNELS_DATA:
         channel = ET.SubElement(tv, "channel", {"id": ch["id"]})
         ET.SubElement(channel, "display-name", {"lang": "en"}).text = ch["name"]
-        ET.SubElement(channel, "display-name", {"lang": ch["lang_code"]}).text = ch["name_local"]
+        ET.SubElement(channel, "display-name", {"lang": "hi"}).text = ch["name_hi"]
         ET.SubElement(channel, "icon", {"src": ch["logo"]})
 
-    ist_now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=5, minutes=30)
+    # भारतीय समय (IST +05:30) के अनुसार आज की तारीख़ लें
+    ist_now = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     start_date = ist_now.date()
 
     for day_offset in range(days):
@@ -150,20 +144,19 @@ def generate_combined_epg(days=7):
                     ET.SubElement(prog, "title", {"lang": "en"}).text = title
                     ET.SubElement(prog, "desc", {"lang": "en"}).text = desc
                     ET.SubElement(prog, "category", {"lang": "en"}).text = "Music"
-                    ET.SubElement(prog, "category", {"lang": "en"}).text = ch["category_2"]
+                    ET.SubElement(prog, "category", {"lang": "en"}).text = "Bollywood"
                     ET.SubElement(prog, "icon", {"src": ch["default_poster"]})
                     rating = ET.SubElement(prog, "rating", {"system": "IN"})
                     ET.SubElement(rating, "value").text = "U"
 
     xml_bytes = minidom.parseString(ET.tostring(tv)).toprettyxml(indent="  ", encoding="utf-8")
 
-    with open("epg_jhakaas_tashan.xml", "wb") as f:
+    with open("epg.xml", "wb") as f:
         f.write(xml_bytes)
 
-    with gzip.open("epg_jhakaas_tashan.xml.gz", "wb") as f_gz:
+    with gzip.open("epg.xml.gz", "wb") as f_gz:
         f_gz.write(xml_bytes)
-
-    print("Success: epg_jhakaas_tashan.xml and epg_jhakaas_tashan.xml.gz generated!")
 
 if __name__ == "__main__":
     generate_combined_epg(days=7)
+
