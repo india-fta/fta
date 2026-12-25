@@ -15,7 +15,7 @@ CHANNELS_DATA = [
             ("00:00", "05:00", "9xm Raat Bhar", "A compilation of some of the most popular Hindi songs by famous recording artists, played in succession."),
             ("05:00", "06:00", "9XM Music Idhar Hai", "Hit songs composed by renowned artists and musicians played back-to-back along with popular animated jokes."),
             ("06:00", "07:00", "9XM Bazillion Views", "Most popular and best-loved Bollywood songs played back-to-back to entertain the audience."),
-            ("07:00", "10:00", "9xm Fit - Hits", "Start your morning with high-energy Bollywood dance numbers and chartbusters featuring Bade-Chote."),
+            ("07:00", "10:00", "9xm Fit - Hits", "Start your morning with high-energy Bollywood dance numbers and chartbusters featuring Bade-Chote."), "https://jiotvimages.cdn.jio.com/dare_images/shows/epgdata/334d138dd20e42aa5f314915ec8c7899.jpg"),
             ("10:00", "11:00", "9XM Bazillion Views", "Most popular and best-loved Bollywood songs played back-to-back."),
             ("11:00", "13:00", "9XM Super Swag", "A curated collection of timeless and iconic Bollywood hits played in rapid succession."),
             ("13:00", "16:00", "9XM Bazillion Views", "Most popular and best-loved Bollywood songs played back-to-back."),
