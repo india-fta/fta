@@ -2,8 +2,8 @@ name: Update Tata Play EPG
 
 on:
   schedule:
-    - cron: '0 2 * * *' # Roz subah apne aap update hoga
-  workflow_dispatch:     # Manual button se turant update karne ke liye
+    - cron: '0 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
