@@ -1,0 +1,40 @@
+name: Update Tata Play EPG
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Roz subah apne aap update hoga
+  workflow_dispatch:     # Manual button se turant update karne ke liye
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Grab Tata Play EPG
+        run: |
+          git clone --depth 1 https://github.com temp-epg
+          cp tataplay.channels.xml temp-epg/
+          cd temp-epg
+          npm install
+          npm run grab -- --channels=tataplay.channels.xml --output=../epg.xml
+          cd ..
+          rm -rf temp-epg
+
+      - name: Save epg.xml
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add epg.xml
+          git commit -m "Update EPG" || exit 0
+          git push
+          
