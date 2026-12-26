@@ -22,11 +22,11 @@ jobs:
 
       - name: Grab Tata Play EPG
         run: |
-          git clone --depth 1 https://github.com temp-epg
+          git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
           cp tataplay.channels.xml temp-epg/
           cd temp-epg
           npm install
-          npm run grab -- --channels=tataplay.channels.xml --output=../epg.xml
+          npm run grab --- --channels=tataplay.channels.xml --output=../epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
