@@ -1,4 +1,4 @@
-name: Update Tata Play EPG
+name: Update Dish TV EPG
 
 on:
   schedule:
@@ -23,10 +23,10 @@ jobs:
       - name: Grab Tata Play EPG
         run: |
           git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
-          cp dishtv.in.channels.xml temp-epg/
+          cp dishtv.channels.xml temp-epg/
           cd temp-epg
           npm install
-          npm run grab --- --channels=dishtv.in.channels.xml --output=../epg.xml --maxConnections=1 --delay=2000
+          npm run grab --- --channels=dishtv.channels.xml --output=../epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
