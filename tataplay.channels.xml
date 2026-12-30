@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
-  <channel site="tataplay.com" site_id="974" lang="en" xmltv_id="GujaratFirst.in@SD">1st Gujarat</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="GujaratFirst.in@SD" site_id="974">Gujarat First</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="Colors.in@SD" site_id="79">Colors TV</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="DangalTV.in@SD" site_id="51">Dangal</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="Dangal2.in@SD" site_id="194">Dangal 2</channel>
