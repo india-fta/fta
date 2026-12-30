@@ -26,15 +26,15 @@ jobs:
           cp tataplay.channels.xml temp-epg/
           cd temp-epg
           npm install
-          npm run grab --- --channels=tataplay.channels.xml --output=../epg.xml --maxConnections=1 --delay=2000
+          npm run grab --- --channels=tataplay.channels.xml --output=../tataplay/epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
-      - name: Save epg.xml
+      - name: Save tataplay/epg.xml
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add epg.xml
+          git add tataplay/epg.xml
           git commit -m "Update EPG" || exit 0
           git push
           
