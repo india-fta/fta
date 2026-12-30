@@ -1,0 +1,40 @@
+name: Update Airtel Xtream EPG
+
+on:
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Grab Airtel Xtream EPG
+        run: |
+          git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
+          cp airtelxtream.in.channels.xml temp-epg/
+          cd temp-epg
+          npm install
+          npm run grab --- --channels=airtelxtream.in.channels.xml --output=../airtelxtream/epg.xml --maxConnections=1 --delay=2000
+          cd ..
+          rm -rf temp-epg
+
+      - name: Save airtelxtream/epg.xml
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add airtelxtream/epg.xml
+          git commit -m "Update EPG" || exit 0
+          git push
+          
