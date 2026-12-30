@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Grab Tata Play EPG
+      - name: Grab Dish TV EPG
         run: |
           git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
           cp dishtv.channels.xml temp-epg/
