@@ -1,14 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp;flix HD" site_id="1##142636">&amp;flix HD</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp; Pictures" site_id="1##10000000017540000">&amp; Pictures</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp; Pictures HD" site_id="1##142638">&amp; Pictures HD</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp;prive HD" site_id="1##142639">&amp;prive HD</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp;TV" site_id="1##10000000028000000">&amp;TV</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp;TV HD" site_id="1##10000000028050000">&amp;TV HD</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="&amp;flix" site_id="2##142635">&amp;flix</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="Zee 24 Ghanta" site_id="2##144431">Zee 24 Ghanta</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="9X Jhakaas" site_id="2##10000000007500000">9X Jhakaas</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="9X Tashan" site_id="2##10000000007300000">9X Tashan</channel>
-  <channel site="dishtv.in" lang="en" xmltv_id="9XM" site_id="2##10000000003060000">9XM</channel>
+  <channel site="dishtv.in" lang="en" xmltv_id="9XM.in@SD" site_id="77447">9XM</channel>
 </channels>
