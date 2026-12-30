@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="zee5.com" site_id="0-9-pictures" lang="en" xmltv_id="Andpictures.in@SD">&amp;Pictures</channel>
+  <channel site="zee5.com" site_id="0-9-tvpictureshd" lang="en" xmltv_id="Andpictures.in@HD">&amp;Pictures HD</channel>
+  <channel site="zee5.com" site_id="0-9-channel_122044711" lang="en" xmltv_id="AndTV.in@International">&amp;TV HD</channel>
+  <channel site="zee5.com" site_id="0-9-tvhd_0" lang="en" xmltv_id="AndTV.in@HD">&amp;TV HD</channel>
+  <channel site="zee5.com" site_id="0-9-channel_1510237423" lang="en" xmltv_id="AndTV.in@USA">&amp;TV HD USA</channel>
+  <channel site="zee5.com" site_id="0-9-209" lang="en" xmltv_id="AndxplorHD.in@HD">&amp;xplorHD</channel>
+</channels>
