@@ -26,7 +26,7 @@ jobs:
           cp dishtv.channels.xml temp-epg/
           cd temp-epg
           npm install
-          npm run grab --- --channels=dishtv.channels.xml --output=../epg.xml --maxConnections=1 --delay=2000
+          npm run grab --- --channels=dishtv.channels.xml --output=../dishtv/epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
