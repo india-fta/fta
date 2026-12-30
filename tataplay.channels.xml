@@ -1,50 +1,50 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
-  <channel site="tataplay.com" lang="en" xmltv_id="StarPlus.in" site_id="76">Star Plus</channel>
-  <channel site="tataplay.com" lang="en" xmltv_id="SonyEntertainmentTelevision.in" site_id="125">Sony TV</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="Colors.in" site_id="79">Colors TV</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DangalTV.in" site_id="51">Dangal</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="Dangal2.in" site_id="194">Dangal 2</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDArunPrabha.in" site_id="758">DD Arunprabha</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDBangla.in" site_id="314">DD Bangla</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDBharati.in" site_id="316">DD Bharati</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDBihar.in" site_id="317">DD Bihar</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDChandana.in" site_id="321">DD Chandana</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDChhattisgarh.in" site_id="1216">DD Chhattisgarh</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDGirnar.in" site_id="323">DD Girnar</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDGoa.in" site_id="1215">DD Goa</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDGyanDarshan" site_id="646">DD Gyan Darshan</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDHaryana.in" site_id="1212">DD Haryana</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDHimachalPradesh.in" site_id="1217">DD Himachal</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDIndia.in" site_id="324">DD India</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDIndia.in" site_id="1219">DD India HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDJharkhand.in" site_id="1188">DD Jharkhand</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDKashir.in" site_id="325">DD Kashir</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDKisan.in" site_id="326">DD Kisan</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDMadhyaPradesh.in" site_id="330">DD Madhya Pradesh</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDMalayalam.in" site_id="328">DD Malayalam</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDManipur.in" site_id="329">DD Manipur</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDMeghalaya.in" site_id="991">DD Meghalaya</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDMizoram.in" site_id="1211">DD Mizoram</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDNagaland.in" site_id="1214">DD Nagaland</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDNational.in" site_id="191">DD National</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDNational.in" site_id="1218">DD National HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDNews.in" site_id="322">DD News</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDNews.in" site_id="691">DD News HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDAssam.in" site_id="331">DD North East</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDOdia.in" site_id="333">DD Odia</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDPortBlair" site_id="833">DD Port Blair</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDPunjabi.in" site_id="335">DD Punjabi</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDRajasthan.in" site_id="332">DD Rajasthan</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDSahyadri.in" site_id="336">DD Sahyadri</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDSaptagiri.in" site_id="337">DD Saptagiri</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDSports.in" site_id="223">DD Sports</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDSports.in" site_id="1191">DD Sports HD</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDTamil.in" site_id="334">DD Tamil</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDTripura.in" site_id="1210">DD Tripura</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDUrdu.in" site_id="338">DD Urdu</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDUttarPradesh.in" site_id="339">DD Uttar Pradesh</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDUttarakhand.in" site_id="1213">DD Uttarakhand</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="DDYadagiri.in" site_id="548">DD Yadagiri</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="SonyEntertainmentTelevision.in" site_id="125">Sony TV</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StarPlus.in" site_id="76">Star Plus</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="ZeeTV.in" site_id="137">Zee TV</channel>
-  <channel site="tataplay.com" site_id="51" lang="en" xmltv_id="DangalTV.in@SD">Dangal</channel>
-  <channel site="tataplay.com" site_id="194" lang="en" xmltv_id="Dangal2.in@SD">Dangal 2</channel>
-  <channel site="tataplay.com" site_id="758" lang="en" xmltv_id="DDArunPrabha.in@SD">DD Arunprabha</channel>
-  <channel site="tataplay.com" site_id="314" lang="en" xmltv_id="DDBangla.in@SD">DD Bangla</channel>
-  <channel site="tataplay.com" site_id="316" lang="en" xmltv_id="DDBharati.in@SD">DD Bharati</channel>
-  <channel site="tataplay.com" site_id="317" lang="en" xmltv_id="DDBihar.in@SD">DD Bihar</channel>
-  <channel site="tataplay.com" site_id="321" lang="en" xmltv_id="DDChandana.in@SD">DD Chandana</channel>
-  <channel site="tataplay.com" site_id="1216" lang="en" xmltv_id="DDChhattisgarh.in@SD">DD Chhattisgarh</channel>
-  <channel site="tataplay.com" site_id="323" lang="en" xmltv_id="DDGirnar.in@SD">DD Girnar</channel>
-  <channel site="tataplay.com" site_id="1215" lang="en" xmltv_id="DDGoa.in@SD">DD Goa</channel>
-  <channel site="tataplay.com" site_id="646" lang="en" xmltv_id="">DD Gyan Darshan</channel>
-  <channel site="tataplay.com" site_id="1212" lang="en" xmltv_id="DDHaryana.in@SD">DD Haryana</channel>
-  <channel site="tataplay.com" site_id="1217" lang="en" xmltv_id="DDHimachalPradesh.in@SD">DD Himachal</channel>
-  <channel site="tataplay.com" site_id="324" lang="en" xmltv_id="DDIndia.in@SD">DD India</channel>
-  <channel site="tataplay.com" site_id="1219" lang="en" xmltv_id="DDIndia.in@HD">DD India HD</channel>
-  <channel site="tataplay.com" site_id="1188" lang="en" xmltv_id="DDJharkhand.in@SD">DD Jharkhand</channel>
-  <channel site="tataplay.com" site_id="325" lang="en" xmltv_id="DDKashir.in@SD">DD Kashir</channel>
-  <channel site="tataplay.com" site_id="326" lang="en" xmltv_id="DDKisan.in@SD">DD Kisan</channel>
-  <channel site="tataplay.com" site_id="330" lang="en" xmltv_id="DDMadhyaPradesh.in@SD">DD Madhya Pradesh</channel>
-  <channel site="tataplay.com" site_id="328" lang="en" xmltv_id="DDMalayalam.in@SD">DD Malayalam</channel>
-  <channel site="tataplay.com" site_id="329" lang="en" xmltv_id="DDManipur.in@SD">DD Manipur</channel>
-  <channel site="tataplay.com" site_id="991" lang="en" xmltv_id="DDMeghalaya.in@SD">DD Meghalaya</channel>
-  <channel site="tataplay.com" site_id="1211" lang="en" xmltv_id="DDMizoram.in@SD">DD Mizoram</channel>
-  <channel site="tataplay.com" site_id="1214" lang="en" xmltv_id="DDNagaland.in@SD">DD Nagaland</channel>
-  <channel site="tataplay.com" site_id="191" lang="en" xmltv_id="DDNational.in@SD">DD National</channel>
-  <channel site="tataplay.com" site_id="1218" lang="en" xmltv_id="DDNational.in@HD">DD National HD</channel>
-  <channel site="tataplay.com" site_id="322" lang="en" xmltv_id="DDNews.in@SD">DD News</channel>
-  <channel site="tataplay.com" site_id="691" lang="en" xmltv_id="DDNews.in@HD">DD News HD</channel>
-  <channel site="tataplay.com" site_id="331" lang="en" xmltv_id="">DD North East</channel>
-  <channel site="tataplay.com" site_id="333" lang="en" xmltv_id="DDOdia.in@SD">DD Odia</channel>
-  <channel site="tataplay.com" site_id="833" lang="en" xmltv_id="">DD Port Blair</channel>
-  <channel site="tataplay.com" site_id="335" lang="en" xmltv_id="DDPunjabi.in@SD">DD Punjabi</channel>
-  <channel site="tataplay.com" site_id="332" lang="en" xmltv_id="DDRajasthan.in@SD">DD Rajasthan</channel>
-  <channel site="tataplay.com" site_id="336" lang="en" xmltv_id="DDSahyadri.in@SD">DD Sahyadri</channel>
-  <channel site="tataplay.com" site_id="337" lang="en" xmltv_id="DDSaptagiri.in@SD">DD Saptagiri</channel>
-  <channel site="tataplay.com" site_id="223" lang="en" xmltv_id="DDSports.in@SD">DD Sports</channel>
-  <channel site="tataplay.com" site_id="1191" lang="en" xmltv_id="DDSports.in@HD">DD Sports HD</channel>
-  <channel site="tataplay.com" site_id="334" lang="en" xmltv_id="DDTamil.in@SD">DD Tamil</channel>
-  <channel site="tataplay.com" site_id="1210" lang="en" xmltv_id="DDTripura.in@SD">DD Tripura</channel>
-  <channel site="tataplay.com" site_id="338" lang="en" xmltv_id="DDUrdu.in@SD">DD Urdu</channel>
-  <channel site="tataplay.com" site_id="339" lang="en" xmltv_id="DDUttarPradesh.in@SD">DD Uttar Pradesh</channel>
-  <channel site="tataplay.com" site_id="1213" lang="en" xmltv_id="DDUttarakhand.in@SD">DD Uttarakhand</channel>
-  <channel site="tataplay.com" site_id="548" lang="en" xmltv_id="DDYadagiri.in@SD">DD Yadagiri</channel>
 </channels>
