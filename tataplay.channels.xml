@@ -30,7 +30,7 @@
   <channel site="tataplay.com" lang="en" xmltv_id="ABPAsmita.in@SD" site_id="73">ABP Asmita</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="ABPMajha.in@SD" site_id="155">ABP Majha</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="ABPNews.in@SD" site_id="177">ABP News</channel>
-  <channel site="tataplay.com" lang="en" xmltv_id="ActionCinema.in@" site_id="100">Action Cinema</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="ActionCinema.in@SD" site_id="100">Action Cinema</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="AdithyaTV.in@SD" site_id="284">Adithya TV</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="AlJazeera.qa@English" site_id="190">Al Jazeera</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="AlankarTV.in@SD" site_id="28">Alankar</channel>
@@ -624,7 +624,7 @@
   <channel site="tataplay.com" lang="en" xmltv_id="StarMaaGold.in@SD" site_id="388">MAA Gold</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="StarMaa.in@HD" site_id="516">STAR Maa HD</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="StarMaa.in@HD" site_id="956">STAR Maa HD</channel>
-  <channel site="tataplay.com" lang="en" xmltv_id="" site_id="1727">Star Maa HD Geo2</channel>
+  <channel site="tataplay.com" lang="en" xmltv_id="StaeMaa.in@HDGeo2" site_id="1727">Star Maa HD Geo2</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="StarMaaMovies.in@SD" site_id="277">Star Maa Movies</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="StarMaaMovies.in@HD" site_id="957">Star Maa Movies HD</channel>
   <channel site="tataplay.com" lang="en" xmltv_id="StarMaaMovies.in@HD" site_id="387">Star Maa Movies HD</channel>
