@@ -6,8 +6,8 @@ import xml.etree.ElementTree as ET
 CHANNELS = [
     ("IN1", "9XM.in", "9XM.in@SD", "9XM"),
     ("UK1", "Aastha.uk", "Aastha.uk@SD", "Aastha"),
-    ("UK1", "ColorsCineplex.uk", "ColorsCineplex.uk@SD", "Colors Cineplex"),
-    ("UK1", "ColorsRishtey.uk", "ColorsRishtey.uk@SD", "Colors Rishtey"),
+    ("UK1", "Colors.Cineplex.uk", "ColorsCineplex.uk@SD", "Colors Cineplex"),
+    ("UK1", "Colors.Rishtey.uk", "ColorsRishtey.uk@SD", "Colors Rishtey"),
     ("IN2", "Goldmines.Bollywood.Today.in", "GoldminesBollywood.in@SD", "Goldmines Bollywood"),
     ("IN1", "Sony.aath.in", "SonyAath.in@SD", "Sony Aath"),
     ("IN1", "Set.SD.in", "SET.in@SD", "SET"),
