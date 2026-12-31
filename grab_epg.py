@@ -14,7 +14,7 @@ CHANNELS = [
     ("IN1", "SET.HD.in", "SET.in@HD", "SET HD"),
     ("IN1", "Sony.BBC.Earth.SD.in", "SonyBBCEarth.in@SD", "Sony BBC Earth"),
     ("IN4", "SONY.BBC.EARTH.HD.in", "SonyBBCEarth.in@HD", "Sony BBC Earth HD"),
-    ("US2", "Sony.KAL.us", "SonyKal.us@SD", "Sony Kal USA"),
+    ("US2", "Sony.KAL.us2", "SonyKal.us@SD", "Sony Kal USA"),
     ("IN1", "Sony.Marathi.SD.in", "SonyMarathi.in@SD", "Sony Marathi"),
     ("IN2", "Sony.Max.1.Tv.Channel.Today.in2", "SonyMax1.in@SD", "Sony Max 1"),
     ("IN1", "Sony.MAX2.in", "SonyMax2.in@SD", "Sony Max 2"),
@@ -41,6 +41,8 @@ CHANNELS = [
     ("IN1", "Sony.Yay.Hindi.in", "SonyYayHindi.in@SD", "Sony Yay Hindi"),
     ("IN1", "Sony.Yay.Tamil.in", "SonyYayTamil.in@SD", "Sony Yay Tamil"),
     ("IN1", "Sony.Yay.Telugu.in", "SonyYayTelugu.in@SD", "Sony Yay Telugu"),
+    ("UK1", "Utsav.Bharat.uk", "StarBharat.uk@SD", "Star Bharat UK"),
+    ("UK1", "Utsav.Plus.HD.uk", "StarPlus.uk@SD", "Star Plus UK"),
     ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD UK"),
     
 ]
