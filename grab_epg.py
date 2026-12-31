@@ -16,6 +16,7 @@ CHANNELS = [
     ("IN1", "Sony.MAX2.in", "SonyMax2.in@SD", "Sony Max 2"),
     ("IN1", "MAX.HD.in", "SonyMax.in@HD", "Sony Max HD"),
     ("IN1", "Sony.Max.SD.in", "SonyMax.in@SD", "Sony Max"),
+    ("SG1", "SONY.MAX.sg", "SonyMax.sg@SD", "Sony Max"),
     ("IN1", "Sony.Pal.in", "SonyPal.in@SD", "Sony Pal"),
     ("IN1", "Sony.Pix.HD.in", "SonyPix.in@HD", "Sony Pix HD"),
     ("IN1", "SONY.PIX.in", "SonyPix.in@SD", "Sony Pix"),
