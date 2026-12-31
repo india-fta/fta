@@ -53,8 +53,7 @@ BASE_URL = PART1 + PART2 + PART3
 
 tv_root = ET.Element("tv", {"generator-info-name": "Custom-IN-EPG"})
 
-tags_n
-eeded = {}
+tags_needed = {}
 for tag, src_id, out_id, name in CHANNELS:
     tags_needed.setdefault(tag, []).append((src_id, out_id, name))
 
