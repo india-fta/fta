@@ -45,10 +45,27 @@ CHANNELS = [
     ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD UK"),
 ]
 
-PART1 = "https://epgshare01"
-PART2 = ".online/epgshare01/"
-PART3 = "epg_ripper_{}.xml.gz"
-BASE_URL = PART1 + PART2 + PART3
+HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Accept": "*/*",
+    "Accept-Encoding": "gzip, deflate",
+    "Connection": "keep-alive"
+}
+
+def download_epg(tag):
+    urls = [
+        f"https://epgshare01.online/epgshare01/epg_ripper_{tag}.xml.gz",
+        f"http://epgshare01.online/epgshare01/epg_ripper_{tag}.xml.gz"
+    ]
+    for url in urls:
+        try:
+            print("Trying:", url)
+            req = urllib.request.Request(url, headers=HEADERS)
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return gzip.decompress(resp.read())
+        except Exception as e:
+            print(f"Failed ({url}): {e}")
+    return None
 
 tv_root = ET.Element("tv", {"generator-info-name": "Custom-IN-EPG"})
 
@@ -56,12 +73,13 @@ tags_needed = {}
 for tag, src_id, out_id, name in CHANNELS:
     tags_needed.setdefault(tag, []).append((src_id, out_id, name))
 
+total_progs = 0
+
 for tag, ch_list in tags_needed.items():
-    url = BASE_URL.format(tag)
-    print("Downloading:", url)
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req) as resp:
-        xml_data = gzip.decompress(resp.read())
+    xml_data = download_epg(tag)
+    if not xml_data:
+        print(f"Skipping {tag} due to download failure.")
+        continue
 
     src_root = ET.fromstring(xml_data)
     id_map = {src_id: (out_id, name) for src_id, out_id, name in ch_list}
@@ -79,13 +97,17 @@ for tag, ch_list in tags_needed.items():
             out_id, _ = id_map[cid]
             prog.set("channel", out_id)
             tv_root.append(prog)
+            total_progs += 1
 
-out_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
+print(f"Total programmes matched: {total_progs}")
 
-with open("epg.xml", "wb") as f:
-    f.write(out_bytes)
-
-with gzip.open("epg.xml.gz", "wb") as f:
-    f.write(out_bytes)
-
-print("Done! epg.xml and epg.xml.gz created successfully.")
+if total_progs > 0:
+    out_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
+    with open("epg.xml", "wb") as f:
+        f.write(out_bytes)
+    with gzip.open("epg.xml.gz", "wb") as f:
+        f.write(out_bytes)
+    print("Done! epg.xml and epg.xml.gz updated successfully.")
+else:
+    print("Warning: 0 programmes matched! Files were not overwritten.")
+    
