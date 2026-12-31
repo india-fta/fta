@@ -4,10 +4,23 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 CHANNELS = [
-    ("IN1", "9XM.in", "9XM.in", "9XM"),
-    ("IN2", "Goldmines.Bollywood.Today.in", "GoldminesBollywood.in", "Goldmines Bollywood"),
-    ("IN4", "SAB.HD.in", "SABHD.in", "SAB HD"),
-    ("IN4", "SONY.SAB.in", "SonySAB.in", "SONY SAB"),
+    ("IN1", "9XM.in", "9XM.in@SD", "9XM"),
+    ("IN2", "Goldmines.Bollywood.Today.in", "GoldminesBollywood.in@SD", "Goldmines Bollywood"),
+    ("IN1", "Sony.aath.in", "SonyAath.in@SD", "Sony Aath"),
+    ("IN1", "Set.SD.in", "SET.in@SD", "SET"),
+    ("IN1", "SET.HD.in", "SET.in@HD", "SET HD"),
+    ("IN1", "Sony.BBC.Earth.SD.in", "SonyBBCEarth.in@SD", "Sony BBC Earth"),
+    ("IN1", "Sony.BBC.Earth.HD.English.in", "SonyBBCEarth.in@HD", "Sony BBC Earth HD"),
+    ("IN1", "Sony.Marathi.SD.in", "SonyMarathi.in@SD", "Sony Marathi"),
+    ("IN1", "SONY.MAX.1.in", "SonyMax1.in@SD", "Sony Max 1"),
+    ("IN1", "Sony.MAX2.in", "SonyMax2.in@SD", "Sony Max 2"),
+    ("IN1", "MAX.HD.in", "SonyMax.in@HD", "Sony Max HD"),
+    ("IN1", "Sony.Max.SD.in", "SonyMax.in@SD", "Sony Max"),
+    ("IN1", "Sony.Pal.in", "SonyPal.in@SD", "Sony Pal"),
+    ("IN1", "Sony.Pix.HD.in", "SonyPix.in@HD", "Sony Pix HD"),
+    ("IN1", "SONY.PIX.in", "SonyPix.in@SD", "Sony Pix"),
+    ("IN4", "SAB.HD.in", "SonySAB.in@HD", "Sony SAB HD"),
+    ("IN4", "SONY.SAB.in", "SonySAB.in@SD", "Sony SAB"),
 ]
 
 PART1 = "https://epgshare01"
