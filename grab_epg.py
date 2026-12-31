@@ -5,28 +5,43 @@ import xml.etree.ElementTree as ET
 
 CHANNELS = [
     ("IN1", "9XM.in", "9XM.in@SD", "9XM"),
-    ("UK1", "Aastha.uk", "Aastha.uk@SD", "Aastha"),
-    ("UK1", "Colors.Cineplex.uk", "ColorsCineplex.uk@SD", "Colors Cineplex"),
-    ("UK1", "Colors.Rishtey.uk", "ColorsRishtey.uk@SD", "Colors Rishtey"),
+    ("UK1", "Aastha.uk", "Aastha.uk@SD", "Aastha UK"),
+    ("UK1", "Colors.Cineplex.uk", "ColorsCineplex.uk@SD", "Colors Cineplex UK"),
+    ("UK1", "Colors.Rishtey.uk", "ColorsRishtey.uk@SD", "Colors Rishtey UK"),
     ("IN2", "Goldmines.Bollywood.Today.in", "GoldminesBollywood.in@SD", "Goldmines Bollywood"),
     ("IN1", "Sony.aath.in", "SonyAath.in@SD", "Sony Aath"),
     ("IN1", "Set.SD.in", "SET.in@SD", "SET"),
     ("IN1", "SET.HD.in", "SET.in@HD", "SET HD"),
     ("IN1", "Sony.BBC.Earth.SD.in", "SonyBBCEarth.in@SD", "Sony BBC Earth"),
     ("IN4", "SONY.BBC.EARTH.HD.in", "SonyBBCEarth.in@HD", "Sony BBC Earth HD"),
-    ("US2", "Sony.KAL.us", "SonyKal.us@SD", "Sony Kal"),
+    ("US2", "Sony.KAL.us", "SonyKal.us@SD", "Sony Kal USA"),
     ("IN1", "Sony.Marathi.SD.in", "SonyMarathi.in@SD", "Sony Marathi"),
-    ("IN1", "SONY.MAX.1.in", "SonyMax1.in@SD", "Sony Max 1"),
+    ("IN2", "Sony.Max.1.Tv.Channel.Today.in2", "SonyMax1.in@SD", "Sony Max 1"),
     ("IN1", "Sony.MAX2.in", "SonyMax2.in@SD", "Sony Max 2"),
-    ("IN1", "Sony.Max.SD.in", "SonyMax.in@HD", "Sony Max HD"),
+    ("IN4", "MAX.HD.in", "SonyMax.in@HD", "Sony Max HD"),
     ("IN1", "Sony.Max.SD.in", "SonyMax.in@SD", "Sony Max"),
-    ("SG1", "SONY.MAX.sg", "SonyMax.sg@SD", "Sony Max"),
-    ("IN1", "Sony.Pal.in", "SonyPal.in@SD", "Sony Pal"),
+    ("SG1", "SONY.MAX.sg", "SonyMax.sg@SD", "Sony Max SG"),
+    ("IN4", "SONY.PAL.in", "SonyPal.in@SD", "Sony Pal"),
     ("IN1", "Sony.Pix.HD.in", "SonyPix.in@HD", "Sony Pix HD"),
-    ("IN1", "SONY.PIX.in", "SonyPix.in@SD", "Sony Pix"),
+    ("IN4", "SONY.PIX.in", "SonyPix.in@SD", "Sony Pix"),
     ("IN4", "SAB.HD.in", "SonySAB.in@HD", "Sony SAB HD"),
     ("IN4", "SONY.SAB.in", "SonySAB.in@SD", "Sony SAB"),
-    ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD"),
+    ("IN1", "Sony.Ten.1.HD.in", "SonySportsTen1.in@HD", "Sony Sports Ten 1 HD"),
+    ("IN1", "Sony.Ten.1.in", "SonySportsTen1.in@SD", "Sony Sports Ten 1"),
+    ("IN1", "Sony.Ten.2.HD.in", "SonySportsTen2.in@HD", "Sony Sports Ten 2 HD"),
+    ("IN4", "SONY.SPORTS.TEN.2.in", "SonySportsTen2.in@SD", "Sony Sports Ten 2"),
+    ("IN1", "Sony.Ten.3.HD.Hindi.in", "SonySportsTen3Hindi.in@HD", "Sony Sports Ten 3 Hindi HD"),
+    ("IN1", "Sony.Ten.3.Hindi.in", "SonySportsTen3Hindi.in@SD", "Sony Sports Ten 3 Hindi"),
+    ("IN1", "Sony.Ten.4.Tamil.in", "SonySportsTen4Tamil.in@SD", "Sony Sports Ten 4 Tamil"),
+    ("IN1", "Sony.Ten.4.Telugu.in", "SonySportsTen4Telugu.in@SD", "Sony Sports Ten 4 Telugu"),
+    ("IN1", "Sony.Ten.5.HD.in", "SonySportsTen5.in@HD", "Sony Sports Ten 5 HD"),
+    ("IN1", "Sony.Ten.5.in", "SonySportsTen5.in@SD", "Sony Sports Ten 5"),
+    ("IN1", "Sony.Vizha.in", "SonyVizha.in@SD", "Sony Vizha"),
+    ("IN1", "Sony.Wah.in", "SonyWah.in@SD", "Sony Wah"),
+    ("IN1", "Sony.Yay.Hindi.in", "SonyYayHindi.in@SD", "Sony Yay Hindi"),
+    ("IN1", "Sony.Yay.Tamil.in", "SonyYayTamil.in@SD", "Sony Yay Tamil"),
+    ("IN1", "Sony.Yay.Telugu.in", "SonyYayTelugu.in@SD", "Sony Yay Telugu"),
+    ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD UK"),
     
 ]
 
@@ -37,7 +52,8 @@ BASE_URL = PART1 + PART2 + PART3
 
 tv_root = ET.Element("tv", {"generator-info-name": "Custom-IN-EPG"})
 
-tags_needed = {}
+tags_n
+eeded = {}
 for tag, src_id, out_id, name in CHANNELS:
     tags_needed.setdefault(tag, []).append((src_id, out_id, name))
 
