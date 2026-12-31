@@ -5,6 +5,7 @@ import xml.etree.ElementTree as ET
 
 CHANNELS = [
     ("IN1", "9XM.in", "9XM.in@SD", "9XM"),
+    ("UK1", "Aastha.uk", "Aastha.uk@SD", "Aastha UK"),
     ("UK1", "ColorsCineplex.uk", "ColorsCineplex.uk@SD", "Colors Cineplex UK"),
     ("UK1", "ColorsRishtey.uk", "ColorsRishtey.uk@SD", "Colors Rishtey UK"),
     ("IN2", "Goldmines.Bollywood.Today.in", "GoldminesBollywood.in@SD", "Goldmines Bollywood"),
@@ -13,7 +14,7 @@ CHANNELS = [
     ("IN1", "SET.HD.in", "SET.in@HD", "SET HD"),
     ("IN1", "Sony.BBC.Earth.SD.in", "SonyBBCEarth.in@SD", "Sony BBC Earth"),
     ("IN1", "Sony.BBC.Earth.HD.English.in", "SonyBBCEarth.in@HD", "Sony BBC Earth HD"),
-    ("US2", "Sony.KAL.us2", "SonyKal.us@HD", "Sony Kal HD"),
+    ("US2", "Sony.KAL.us2", "SonyKal.us@HD", "Sony Kal HD USA"),
     ("IN1", "Sony.Marathi.SD.in", "SonyMarathi.in@SD", "Sony Marathi"),
     ("IN1", "SONY.MAX.1.in", "SonyMax1.in@SD", "Sony Max 1"),
     ("IN1", "Sony.MAX2.in", "SonyMax2.in@SD", "Sony Max 2"),
@@ -25,7 +26,7 @@ CHANNELS = [
     ("IN1", "SONY.PIX.in", "SonyPix.in@SD", "Sony Pix"),
     ("IN4", "SAB.HD.in", "SonySAB.in@HD", "Sony SAB HD"),
     ("IN4", "SONY.SAB.in", "SonySAB.in@SD", "Sony SAB"),
-    ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD"),
+    ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD UK"),
     
 ]
 
