@@ -1,9 +1,9 @@
-name: Update EPG
+name: Update Custom IN EPG
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Roz raat 12 baje (UTC) automatic update hoga
-  workflow_dispatch: # Jab chahein manual button dabakar bhi run kar sakte hain
+    - cron: '0 1 * * *' # Roz subah 6:30 AM IST par auto-update
+  workflow_dispatch: # Manual run ke liye
 
 permissions:
   contents: write
@@ -23,16 +23,19 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Grab EPG
+      - name: Grab IN1, IN2, IN4 EPG (with Program Pics)
         env:
           NODE_OPTIONS: --max-old-space-size=6000
-        run: npm run grab --- --channels=sites/epgshare01.online/epgshare01.online.channels.xml --output=epg.xml
+        run: npm run grab --- --channels=sites/epgshare01.online/epgshare01.online.channels.xml --output=epgshare01/epg_ripper_IN.xml
 
-      - name: Push epg.xml to GitHub
+      - name: Compress to .xml.gz
+        run: gzip -f epgshare01/epg_ripper_IN.xml
+
+      - name: Push to GitHub
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add epg.xml
-          git commit -m "Update epg.xml" || exit 0
+          git add epgshare01/epg_ripper_IN.xml.gz
+          git commit -m "Update epg_ripper_IN.xml.gz" || exit 0
           git push
-
+          
