@@ -1,4 +1,4 @@
-name: Update Epgshere01 EPG
+name: Update Epgshare01 EPG
 
 on:
   schedule:
@@ -20,21 +20,21 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Grab Epgshere01 EPG
+      - name: Grab Epgshare01 EPG
         run: |
           git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
           cp epgshare01.online_IN1.channels.xml.channels.xml temp-epg/
           cd temp-epg
           npm install
-          npm run grab --- --channels=epgshare01.online_IN1.channels.xml --output=../epgshere01/epg.xml --maxConnections=1 --delay=2000
+          npm run grab --- --channels=epgshare01.online_IN1.channels.xml --output=../epgshare01/epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
-      - name: Save epgshere01/epg.xml
+      - name: Save epgshare01/epg.xml
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add epgshere01/epg.xml
+          git add epgshare01/epg.xml
           git commit -m "Update EPG" || exit 0
           git push
 
