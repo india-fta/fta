@@ -1,5 +1,4 @@
 import gzip
-import os
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -81,9 +80,12 @@ for tag, ch_list in tags_needed.items():
             prog.set("channel", out_id)
             tv_root.append(prog)
 
-os.makedirs("epgshare01", exist_ok=True)
 out_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
-with open("epgshare01/epg.xml", "wb") as f:
+
+with open("epg.xml", "wb") as f:
     f.write(out_bytes)
 
-print("Done! epgshare01/epg.xml created successfully.")
+with gzip.open("epg.xml.gz", "wb") as f:
+    f.write(out_bytes)
+
+print("Done! epg.xml and epg.xml.gz created successfully.")
