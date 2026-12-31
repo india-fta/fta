@@ -3,7 +3,7 @@ name: Build Custom IN EPG
 on:
   schedule:
     - cron: '0 1 * * *' # Roz subah 6:30 AM IST par auto-update
-  workflow_dispatch: # Manual button dabakar run karne ke liye
+  workflow_dispatch: # Manual run ke liye
 
 permissions:
   contents: write
@@ -15,21 +15,13 @@ jobs:
       - name: Checkout Repo
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
+      - name: Setup Python
+        uses: actions/setup-python@v5
         with:
-          node-version: '20'
+          python-version: '3.11'
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Grab IN EPG with Program Pics
-        env:
-          NODE_OPTIONS: --max-old-space-size=6000
-        run: npm run grab --- --channels=sites/epgshare01.online/epgshare01.online_IN.channels.xml --output=epgshare01/epg_ripper_IN.xml
-
-      - name: Compress to .xml.gz
-        run: gzip -f epgshare01/epg_ripper_IN.xml
+      - name: Run EPG Grabber
+        run: python grab_epg.py
 
       - name: Push to GitHub
         run: |
