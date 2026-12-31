@@ -6,13 +6,9 @@ import xml.etree.ElementTree as ET
 # Yahan apne saare EPG links (link1, 2, 3, 4, 5, 6, 7) daalein
 # Yeh script .xml aur .xml.gz dono tarah ke links ko support karti hai
 EPG_LINKS = [
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
-    "https://example.com",
+    "https://india-fta.github.io/fta/epgshare01/epg.xml",
+    "https://india-fta.github.io/fta/tataplay/epg.xml",
+    "https://india-fta.github.io/fta/usa/epg.xml",
 ]
 
 tv_root = ET.Element("tv", {"generator-info-name": "Merged-EPG-Builder"})
