@@ -47,7 +47,7 @@ for tag, ch_list in tags_needed.items():
 
 os.makedirs("epgshare01", exist_ok=True)
 out_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
-with gzip.open("epgshare01/epg_ripper_IN.xml.gz", "wb") as f:
+with open("epgshare01/epg.xml", "wb") as f:
     f.write(out_bytes)
 
-print("Done! epgshare01/epg_ripper_IN.xml.gz created successfully.")
+print("Done! epgshare01/epg.xml created successfully.")
