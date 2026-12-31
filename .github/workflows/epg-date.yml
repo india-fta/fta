@@ -12,7 +12,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
       - name: Py wala chalao, date aaj ki karo
         run: python3 usa/update_date.py
       - name: Main branch me save karo
@@ -22,13 +21,4 @@ jobs:
           git add usa/epg.xml
           git diff --cached --quiet || git commit -m "EPG date auto update"
           git push origin main
-      - name: Gh-pages branch me bhejo
-        run: |
-          cp usa/epg.xml /tmp/epg.xml
-          git fetch origin gh-pages
-          git checkout gh-pages
-          mkdir -p usa
-          cp /tmp/epg.xml usa/epg.xml
-          git add usa/epg.xml
-          git diff --cached --quiet || git commit -m "EPG date auto update"
-          git push origin gh-pages
+          
