@@ -13,7 +13,7 @@ module.exports = {
   url({ channel }) {
     const [tag] = channel.site_id.split('#')
 
-    return `https://epgshare01.online{tag}.xml.gz`
+    return 'https://epgshare01.online_' + tag + '.xml.gz'
   },
   request: {
     cache: {
@@ -40,7 +40,7 @@ module.exports = {
     return programs
   },
   async channels({ tag }) {
-    const url = `https://epgshare01.online{tag}.xml.gz`
+    const url = 'https://epgshare01.online_' + tag + '.xml.gz'
     try {
       const res = await axios.get(url, { responseType: 'stream' })
 
