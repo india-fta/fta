@@ -10,7 +10,10 @@ CHANNELS = [
     ("IN4", "SONY.SAB.in", "SonySAB.in", "SONY SAB"),
 ]
 
-BASE_URL = "https://epgshare01.online_" + "{}" + ".xml.gz"
+PART1 = "https://epgshare01"
+PART2 = ".online/epgshare01/"
+PART3 = "epg_ripper_{}.xml.gz"
+BASE_URL = PART1 + PART2 + PART3
 
 tv_root = ET.Element("tv", {"generator-info-name": "Custom-IN-EPG"})
 
