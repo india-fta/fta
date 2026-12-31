@@ -47,11 +47,11 @@ os.makedirs("epgshare01", exist_ok=True)
 out_bytes = ET.tostring(tv_root, encoding="utf-8", xml_declaration=True)
 
 # 1. Normal epg.xml save karein
-with open("epgshare01/epg.xml", "wb") as f:
+with open("epg.xml", "wb") as f:
     f.write(out_bytes)
 
 # 2. Compressed epg.xml.gz bhi save karein
-with gzip.open("epgshare01/epg.xml.gz", "wb") as f:
+with gzip.open("epg.xml.gz", "wb") as f:
     f.write(out_bytes)
 
-print("Success! epgshare01/epg.xml aur epgshare01/epg.xml.gz dono ban gaye.")
+print("Success! epg.xml aur epg.xml.gz dono ban gaye.")
