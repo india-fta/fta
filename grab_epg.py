@@ -13,7 +13,7 @@ CHANNELS = [
     ("IN1", "Set.SD.in", "SET.in@SD", "SET"),
     ("IN1", "SET.HD.in", "SET.in@HD", "SET HD"),
     ("IN1", "Sony.BBC.Earth.SD.in", "SonyBBCEarth.in@SD", "Sony BBC Earth"),
-    ("IN1", "Sony.BBC.Earth.SD.in", "SonyBBCEarth.in@HD", "Sony BBC Earth HD"),
+    ("IN4", "SONY.BBC.EARTH.HD.in", "SonyBBCEarth.in@HD", "Sony BBC Earth HD"),
     ("US2", "Sony.KAL.us", "SonyKal.us@SD", "Sony Kal"),
     ("IN1", "Sony.Marathi.SD.in", "SonyMarathi.in@SD", "Sony Marathi"),
     ("IN1", "SONY.MAX.1.in", "SonyMax1.in@SD", "Sony Max 1"),
