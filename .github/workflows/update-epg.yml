@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@github.com"
-          git add all/epg.xml all/epg.xml.gz
+          git add epg.xml epg.xml.gz
           git commit -m "Update merged epg.xml and epg.xml.gz" || exit 0
           git push
