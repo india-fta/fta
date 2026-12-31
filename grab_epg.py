@@ -44,7 +44,6 @@ CHANNELS = [
     ("UK1", "Utsav.Bharat.uk", "StarBharat.uk@SD", "Star Bharat UK"),
     ("UK1", "Utsav.Plus.HD.uk", "StarPlus.uk@SD", "Star Plus UK"),
     ("UK1", "Zee.TV.HD.uk", "ZeeTV.uk@HD", "Zee TV HD UK"),
-    
 ]
 
 PART1 = "https://epgshare01"
