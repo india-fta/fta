@@ -1,9 +1,9 @@
-name: Update Custom IN EPG
+name: Build Custom IN EPG
 
 on:
   schedule:
     - cron: '0 1 * * *' # Roz subah 6:30 AM IST par auto-update
-  workflow_dispatch: # Manual run ke liye
+  workflow_dispatch: # Manual button dabakar run karne ke liye
 
 permissions:
   contents: write
@@ -23,10 +23,10 @@ jobs:
       - name: Install Dependencies
         run: npm install
 
-      - name: Grab IN1, IN2, IN4 EPG (with Program Pics)
+      - name: Grab IN EPG with Program Pics
         env:
           NODE_OPTIONS: --max-old-space-size=6000
-        run: npm run grab --- --channels=sites/epgshare01.online/epgshare01.online.channels.xml --output=epgshare01/epg_ripper_IN.xml
+        run: npm run grab --- --channels=sites/epgshare01.online/epgshare01.online_IN.channels.xml --output=epgshare01/epg_ripper_IN.xml
 
       - name: Compress to .xml.gz
         run: gzip -f epgshare01/epg_ripper_IN.xml
