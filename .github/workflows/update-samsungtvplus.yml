@@ -29,7 +29,7 @@ jobs:
       - name: Commit & Push Updated Guide
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@https://github.com"
+          git config --global user.email "github-actions@github.com"
           git add epg.xml
           git commit -m "Auto-update India EPG" || exit 0
           git push
