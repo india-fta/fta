@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<channels>
+  <channel site="jiotv.com" site_id="143" lang="en" xmltv_id="CNBCTV18Prime.in@HD">CNBC Tv18 Prime HD</channel>
+  <channel site="jiotv.com" site_id="144" lang="en" xmltv_id="Colors.in@HD">Colors HD</channel>
+  <channel site="jiotv.com" site_id="146" lang="en" xmltv_id="HistroyTV18.in@HD">History TV18 HD</channel>
+  <channel site="jiotv.com" site_id="151" lang="en" xmltv_id="MoviesNow.in@HD">Movies Now HD</channel>
+  <channel site="jiotv.com" site_id="154" lang="en" xmltv_id="SonySAB.in@SD">Sony SAB</channel>
+</channels>
