@@ -2,8 +2,8 @@ name: Update JIO TV EPG
 
 on:
   schedule:
-    - cron: '0 2 * * *' # Roz subah 7:30 AM IST (02:00 UTC) par auto-run hoga
-  workflow_dispatch: # Manual run button ke liye
+    - cron: '0 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,33 +20,13 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Find Working Indian Proxy
-        id: proxy
-        run: |
-          PROXIES=$(curl -s "https://proxyscrape.com")
-          WORKING_PROXY=""
-          for p in $PROXIES; do
-            if curl -s -x "http://$p" --max-time 6 "https://jio.com" | grep -q "epg"; then
-              WORKING_PROXY="http://$p"
-              echo "Found working Indian proxy: $WORKING_PROXY"
-              break
-            fi
-          done
-          echo "url=$WORKING_PROXY" >> $GITHUB_OUTPUT
-
       - name: Grab Jio TV EPG
         run: |
           git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
           cp jiotv.com.channels.xml temp-epg/
           cd temp-epg
           npm install
-          if [ -n "${{ steps.proxy.outputs.url }}" ]; then
-            echo "Using Indian Proxy: ${{ steps.proxy.outputs.url }}"
-            npm run grab --- --channels=jiotv.com.channels.xml --output=../jiotv/epg.xml --proxy=${{ steps.proxy.outputs.url }} --maxConnections=1 --delay=2000
-          else
-            echo "No working Indian proxy found, trying direct..."
-            npm run grab --- --channels=jiotv.com.channels.xml --output=../jiotv/epg.xml --maxConnections=1 --delay=2000
-          fi
+          npm run grab --- --channels=jiotv.com.channels.xml --output=../jiotv/epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
@@ -57,4 +37,5 @@ jobs:
           git add jiotv/epg.xml
           git commit -m "Update EPG" || exit 0
           git push
+
           
