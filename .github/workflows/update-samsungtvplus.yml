@@ -3,7 +3,7 @@ name: Auto Update India EPG
 on:
   schedule:
     - cron: '0 0 * * *' # Roz subah 5:30 AM IST (00:00 UTC) par auto-run hoga
-  workflow_dispatch: # Actions tab se manual run karne ke liye
+  workflow_dispatch: # Manual run button ke liye
 
 permissions:
   contents: write
