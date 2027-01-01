@@ -1,9 +1,9 @@
-name: Auto Update India EPG
+name: Update Sumsung TV Plus EPG
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Roz subah 5:30 AM IST (00:00 UTC) par auto-run hoga
-  workflow_dispatch: # Manual run button ke liye
+    - cron: '0 2 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -12,7 +12,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repo
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -20,17 +20,21 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Install Dependencies
-        run: npm install
-
-      - name: Grab India EPG
-        run: npm run grab --- --channels=i.mjh.nz_samsung.channels.xml --output=epg.xml
-  
-      - name: Commit & Push Updated Guide
+      - name: Grab Samsung TV Plus EPG
         run: |
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions@github.com"
-          git add epg.xml
-          git commit -m "Auto-update India EPG" || exit 0
+          git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
+          cp i.mjh.nz_samsung.channels.xml temp-epg/
+          cd temp-epg
+          npm install
+          npm run grab --- --channels=i.mjh.nz_samsung.channels.xml --output=../epgshare01/epg.xml --maxConnections=1 --delay=2000
+          cd ..
+          rm -rf temp-epg
+
+      - name: Save samsungtvplus/epg.xml
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add samsungtvplus/epg.xml
+          git commit -m "Update EPG" || exit 0
           git push
           
