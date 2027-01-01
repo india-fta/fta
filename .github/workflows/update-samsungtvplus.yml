@@ -24,8 +24,8 @@ jobs:
         run: npm install
 
       - name: Grab India EPG
-        run: npm run grab --- --channels=sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml --output=epg.xml
-
+        run: npm run grab --- --channels=i.mjh.nz_samsung.channels.xml --output=epg.xml
+  
       - name: Commit & Push Updated Guide
         run: |
           git config --global user.name "github-actions[bot]"
