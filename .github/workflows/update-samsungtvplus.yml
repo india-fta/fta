@@ -2,8 +2,11 @@ name: Auto Update India EPG
 
 on:
   schedule:
-    - cron: '0 0 * * *' # Roz raat 12 baje (UTC) auto-run hoga
-  workflow_dispatch: # Manual run button ke liye
+    - cron: '0 0 * * *' # Roz subah 5:30 AM IST (00:00 UTC) par auto-run hoga
+  workflow_dispatch: # Actions tab se manual run karne ke liye
+
+permissions:
+  contents: write # GitHub ko guide.xml commit aur push karne ki permission dene ke liye
 
 jobs:
   build:
@@ -26,8 +29,8 @@ jobs:
       - name: Commit & Push Updated Guide
         run: |
           git config --global user.name "github-actions[bot]"
-          git config --global user.email "github-actions[bot]@https://github.com"
+          git config --global user.email "41898282+github-actions[bot]@https://github.com"
           git add guide.xml
           git commit -m "Auto-update India EPG" || exit 0
           git push
-          
+
