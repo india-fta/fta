@@ -1,0 +1,33 @@
+name: Auto Update India EPG
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # Roz raat 12 baje (UTC) auto-run hoga
+  workflow_dispatch: # Manual run button ke liye
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Grab India EPG
+        run: npm run grab --- --site=i.mjh.nz --output=guide.xml
+
+      - name: Commit & Push Updated Guide
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@https://github.com"
+          git add guide.xml
+          git commit -m "Auto-update India EPG" || exit 0
+          git push
+          
