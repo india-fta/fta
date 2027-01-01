@@ -7,6 +7,7 @@ import xml.etree.ElementTree as ET
 # Yeh script .xml aur .xml.gz dono tarah ke links ko support karti hai
 EPG_LINKS = [
     "https://india-fta.github.io/fta/epgshare01/epg.xml",
+    "https://india-fta.github.io/fta/samsungtvplus/epg.xml",
     "https://india-fta.github.io/fta/tataplay/epg.xml",
     "https://india-fta.github.io/fta/usa/epg.xml",
 ]
