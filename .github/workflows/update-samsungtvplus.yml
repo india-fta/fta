@@ -1,9 +1,9 @@
-name: Update Sumsung TV Plus EPG
+name: Update Samsung TV Plus EPG
 
 on:
   schedule:
-    - cron: '0 2 * * *'
-  workflow_dispatch:
+    - cron: '0 2 * * *' # Roz subah 7:30 AM IST (02:00 UTC) par auto-run hoga
+  workflow_dispatch: # Manual run button ke liye
 
 permissions:
   contents: write
@@ -26,7 +26,7 @@ jobs:
           cp i.mjh.nz_samsung.channels.xml temp-epg/
           cd temp-epg
           npm install
-          npm run grab --- --channels=i.mjh.nz_samsung.channels.xml --output=../epgshare01/epg.xml --maxConnections=1 --delay=2000
+          npm run grab --- --channels=i.mjh.nz_samsung.channels.xml --output=../samsungtvplus/epg.xml --maxConnections=1 --delay=2000
           cd ..
           rm -rf temp-epg
 
