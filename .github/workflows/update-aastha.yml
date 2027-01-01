@@ -22,7 +22,7 @@ jobs:
 
       - name: Grab Aastha TV EPG
         run: |
-          git clone --depth 1 https://github.com temp-epg
+          git clone --depth 1 https://github.com/iptv-org/epg.git temp-epg
           cp aasthatv.com.channels.xml temp-epg/
           cd temp-epg
           npm install
