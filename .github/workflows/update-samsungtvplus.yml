@@ -6,7 +6,7 @@ on:
   workflow_dispatch: # Actions tab se manual run karne ke liye
 
 permissions:
-  contents: write # GitHub ko guide.xml commit aur push karne ki permission dene ke liye
+  contents: write
 
 jobs:
   build:
@@ -24,13 +24,13 @@ jobs:
         run: npm install
 
       - name: Grab India EPG
-        run: npm run grab --- --site=i.mjh.nz --output=guide.xml
+        run: npm run grab --- --channels=sites/i.mjh.nz/i.mjh.nz_samsung.channels.xml --output=epg.xml
 
       - name: Commit & Push Updated Guide
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@https://github.com"
-          git add guide.xml
+          git add epg.xml
           git commit -m "Auto-update India EPG" || exit 0
           git push
-
+          
