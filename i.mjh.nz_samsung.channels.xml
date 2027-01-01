@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <channels>
-  <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN1700011V7" lang="en" xmltv_id="">Nazara</channel>
+  <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN1700011V7" lang="en" xmltv_id="EpicBharat.in@SD">Epic Bharat</channel>
   <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN2100002GD" lang="en" xmltv_id="ZeeComedyNation.in@HD">Zee Comedy Nation</channel>
   <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN2100003OJ" lang="en" xmltv_id="ZeeDilSe.in@HD">Zee Dil Se</channel>
   <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN2100004C4" lang="en" xmltv_id="ZeeHorrorNights.in@HD">Zee Horror Nights</channel>
   <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN2100005T2" lang="en" xmltv_id="ZeeSouthFlix.in@HD">Zee South Flix</channel>
-  <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN3800010SH" lang="en" xmltv_id="">Hollywood Desi</channel>
+  <channel site="i.mjh.nz" site_id="SamsungTVPlus/in#IN3800010SH" lang="en" xmltv_id="HollywoodDesi.in@HD">Hollywood Desi</channel>
 </channels>
